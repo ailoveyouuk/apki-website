@@ -28,8 +28,8 @@ checkout, so it must come from Shopify's Google & YouTube app / GA4 connection.
 3. Shopify: create store, product, GB shipping profile, returns policy; add the
    Headless channel for the Storefront token; install Google & YouTube app.
 4. Merchant Center: claim the site (Search Console verification), set shipping
-   and return policies to match the website (14-day returns, free return
-   collection), and connect the Shopify feed.
+   and return policies to match the website (30-day returns, free return
+   collection, free UK shipping), and connect the Shopify feed.
 5. Test a real order end to end, then check GA4 DebugView and Merchant Center
    diagnostics before turning `NEXT_PUBLIC_SHOP_ENABLED` on.
 6. Old-site cutover: map old apkindustries.com URLs to new ones with 301s,

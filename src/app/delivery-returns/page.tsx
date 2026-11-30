@@ -6,7 +6,7 @@ export function generateMetadata(): Metadata {
   return {
     title: "Delivery, Returns & Warranty",
     description:
-      "Delivery, 14-day returns and 2-year warranty for the APKI 2200Li. APKI pays for collection of returns.",
+      "Free UK delivery, 30-day returns and 2-year warranty for the APKI 2200Li. APKI pays for collection of returns.",
     alternates: { canonical: "/delivery-returns" },
     robots: shopEnabled() ? { index: true, follow: true } : { index: false, follow: true },
   };
@@ -17,12 +17,14 @@ export default function DeliveryReturnsPage() {
     <LegalLayout
       eyebrow="Shop"
       title="Delivery, Returns & Warranty"
-      updated="27 November 2026"
+      updated="30 November 2026"
     >
       <h2>Delivery</h2>
       <p>
-        Delivery charges and the estimated delivery date for your address are
-        shown at checkout before you pay. Because the APKI 2200Li contains a
+        Delivery to addresses in the United Kingdom is free and included in the
+        price. For addresses outside the UK, the delivery charge and the
+        estimated delivery date are shown at checkout before you pay. Because
+        the APKI 2200Li contains a
         lithium battery, it is classed as dangerous goods for transport and is
         sent by carriers approved to carry it. Please make sure someone is
         available to receive and sign for the delivery, and check the unit and
@@ -30,12 +32,13 @@ export default function DeliveryReturnsPage() {
         and keep the packaging.
       </p>
 
-      <h2>Your right to cancel (14 days)</h2>
+      <h2>Returns: 30 days to change your mind</h2>
       <p>
-        If you are buying as a consumer, you have the right to cancel your
-        order for any reason within 14 days of receiving the goods, under the
-        Consumer Contracts (Information, Cancellation and Additional Charges)
-        Regulations 2013. You do not need to give a reason.
+        If you are buying as a consumer, you can cancel your order and return
+        the unit for any reason within 30 days of receiving it. You do not need
+        to give a reason. The law gives you a right to cancel for 14 days under
+        the Consumer Contracts (Information, Cancellation and Additional
+        Charges) Regulations 2013; we extend that to 30 days.
       </p>
       <ul>
         <li>
@@ -56,7 +59,7 @@ export default function DeliveryReturnsPage() {
           you.
         </li>
         <li>
-          We will refund the price you paid, including standard delivery, to
+          We will refund the price you paid, including delivery, to
           your original payment method within 14 days of receiving the unit
           back, or of you providing proof that you have returned it, whichever
           is earlier.

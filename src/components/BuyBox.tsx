@@ -37,8 +37,8 @@ export default function BuyBox() {
       </div>
       <BuyForm itemId={PRODUCT.mpn} itemName={PRODUCT.name} price={PRODUCT.priceGbp} />
       <p className="mt-4 text-xs text-apki-charcoal/60">
-        Delivery is calculated at secure Shopify checkout. 14-day returns,
-        with collection paid by APKI. See{" "}
+        Free UK delivery. International delivery is calculated at secure
+        Shopify checkout. 30-day returns, with collection paid by APKI. See{" "}
         <Link href="/delivery-returns" className="underline">
           delivery &amp; returns
         </Link>
