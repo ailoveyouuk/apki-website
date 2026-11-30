@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import SearchBox from "@/components/SearchBox";
@@ -21,8 +22,23 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <Link href="/" className="font-heading text-2xl font-bold tracking-wider text-apki-navy">
-          APKI
+        <Link href="/" aria-label="APKI home" className="flex items-center">
+          <Image
+            src="/brand/apki-wordmark.png"
+            alt="APKI"
+            width={1200}
+            height={226}
+            priority
+            className="h-7 w-auto dark:hidden"
+          />
+          <Image
+            src="/brand/apki-wordmark-reversed.png"
+            alt="APKI"
+            width={1200}
+            height={226}
+            priority
+            className="hidden h-7 w-auto dark:block"
+          />
         </Link>
 
         <nav className="hidden items-center gap-4 md:flex lg:gap-8">

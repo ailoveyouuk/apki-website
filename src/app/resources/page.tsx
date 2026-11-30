@@ -28,7 +28,7 @@ export default function ResourcesPage() {
               Manuals, test evidence, policies and compliance documents for
               APKI power stations. Every file is a PDF.
             </p>
-            <p className="mt-4 max-w-2xl text-sm text-apki-charcoal/60">
+            <p className="mt-4 max-w-2xl text-sm text-apki-charcoal/75">
               You can also reach the user manual for your unit by scanning the
               QR code on its product rating label. The downloadable manual does
               not include the declaration of conformity, which is available on
@@ -68,7 +68,7 @@ export default function ResourcesPage() {
                         <span className="block font-heading text-lg font-semibold text-apki-navy group-hover:text-apki-green">
                           {r.title}
                         </span>
-                        <span className="mt-1 block max-w-2xl text-sm text-apki-charcoal/70">
+                        <span className="mt-1 block max-w-2xl text-sm text-apki-charcoal/75">
                           {r.description}
                         </span>
                       </span>

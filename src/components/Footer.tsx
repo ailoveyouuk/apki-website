@@ -9,7 +9,15 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10">
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           <div className="sm:col-span-2 md:col-span-1">
-            <div className="font-heading text-xl font-bold tracking-wider">APKI</div>
+            <Link href="/" aria-label="APKI home">
+              <Image
+                src="/brand/apki-wordmark-reversed.png"
+                alt="APKI"
+                width={1200}
+                height={226}
+                className="h-7 w-auto"
+              />
+            </Link>
             <p className="mt-3 max-w-xs text-sm text-white/70">
               Pioneers in Energy Equality. Ruggedised, zero-emission portable power —
               built for the moments when power failure is not an option.
@@ -118,10 +126,6 @@ export default function Footer() {
             no: 07071667
           </span>
           <span>Portable Power Stations (PPS) · Zero Emission Generators</span>
-        </div>
-
-        <div className="mt-4 text-xs text-white/40">
-          <span>Website built by AI Love You</span>
         </div>
       </div>
     </footer>

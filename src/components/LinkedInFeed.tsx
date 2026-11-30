@@ -11,7 +11,7 @@ export default function LinkedInFeed() {
   if (linkedinPosts.length === 0) {
     return (
       <Reveal className="flex flex-col items-center gap-6 border-t border-black/10 pt-10 text-center">
-        <p className="max-w-md text-sm text-apki-charcoal/60">
+        <p className="max-w-md text-sm text-apki-charcoal/75">
           Posts featured here are curated by hand — check back soon, or follow
           along directly on LinkedIn.
         </p>

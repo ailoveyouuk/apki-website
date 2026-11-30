@@ -93,7 +93,7 @@ export default function SearchBox({
       {q.trim() && (
         <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-sm border border-black/10 bg-white shadow-lg">
           {hits.length === 0 ? (
-            <p className="px-3 py-3 text-sm text-apki-charcoal/70">No quick matches. Press Enter to search everything.</p>
+            <p className="px-3 py-3 text-sm text-apki-charcoal/75">No quick matches. Press Enter to search everything.</p>
           ) : (
             <ul>
               {hits.map((h) => (
@@ -105,7 +105,7 @@ export default function SearchBox({
                     className="flex items-baseline justify-between gap-3 px-3 py-2 text-sm hover:bg-apki-green/10"
                   >
                     <span className="font-semibold text-apki-navy">{h.title}</span>
-                    <span className="shrink-0 text-xs uppercase tracking-wide text-apki-charcoal/60">{h.type}</span>
+                    <span className="shrink-0 text-xs uppercase tracking-wide text-apki-charcoal/75">{h.type}</span>
                   </a>
                 </li>
               ))}

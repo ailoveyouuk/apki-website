@@ -13,7 +13,7 @@ export default function BuyBox() {
   if (!live) {
     return (
       <div className="mt-8 border-t border-black/10 pt-8">
-        <p className="text-sm text-apki-charcoal/70">
+        <p className="text-sm text-apki-charcoal/75">
           Online ordering is opening soon. Register your interest and we&apos;ll
           get back to you with availability and delivery details.
         </p>
@@ -31,12 +31,12 @@ export default function BuyBox() {
     <div className="mt-8 border-t border-black/10 pt-8">
       <div className="flex items-baseline gap-3">
         <span className="font-heading text-5xl font-bold text-apki-navy">{price}</span>
-        <span className="text-sm text-apki-charcoal/60">
+        <span className="text-sm text-apki-charcoal/75">
           {PRODUCT.priceIncludesVat ? "incl. VAT" : "excl. VAT"}
         </span>
       </div>
       <BuyForm itemId={PRODUCT.mpn} itemName={PRODUCT.name} price={PRODUCT.priceGbp} />
-      <p className="mt-4 text-xs text-apki-charcoal/60">
+      <p className="mt-4 text-xs text-apki-charcoal/75">
         Free UK delivery. International delivery is calculated at secure
         Shopify checkout. 30-day returns, with collection paid by APKI. See{" "}
         <Link href="/delivery-returns" className="underline">

@@ -1,9 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Analytics from "@/components/Analytics";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b141c" },
+  ],
+};
 
 const TITLE = "APKI — Ruggedised Portable Power for Humanitarian & Field Deployment";
 
@@ -24,6 +34,7 @@ export const metadata: Metadata = {
     "off-grid power UK",
   ],
   authors: [{ name: "APK Industries Ltd" }],
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     locale: "en_GB",
@@ -73,6 +84,33 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-apki-charcoal">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": `${SITE_URL}/#organization`,
+                  name: "APK Industries Ltd",
+                  alternateName: "APKI",
+                  url: SITE_URL,
+                  logo: `${SITE_URL}/brand/apki-roundel.png`,
+                  description: SITE_DESCRIPTION,
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": `${SITE_URL}/#website`,
+                  url: SITE_URL,
+                  name: SITE_NAME,
+                  publisher: { "@id": `${SITE_URL}/#organization` },
+                  inLanguage: "en-GB",
+                },
+              ],
+            }),
+          }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -48,7 +48,7 @@ export default function ContactForm() {
         <h3 className="font-heading text-xl font-bold text-apki-green">
           Your email app should now be open.
         </h3>
-        <p className="mt-2 text-sm text-apki-charcoal/70">
+        <p className="mt-2 text-sm text-apki-charcoal/75">
           We&apos;ve drafted a message to the APKI team with your details filled
           in — just hit send from there. If nothing opened, email us directly at{" "}
           <a href={`mailto:${RECIPIENT}`} className="underline">
@@ -106,10 +106,11 @@ export default function ContactForm() {
         <Field label="Phone" name="phone" type="tel" />
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-apki-charcoal/70">
+        <label htmlFor="field-interest" className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-apki-charcoal/75">
           Area of interest
         </label>
         <select
+          id="field-interest"
           name="interest"
           value={interest}
           onChange={(e) => setInterest(e.target.value)}
@@ -121,10 +122,11 @@ export default function ContactForm() {
         </select>
       </div>
       <div>
-        <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-apki-charcoal/70">
+        <label htmlFor="field-message" className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-apki-charcoal/75">
           Message
         </label>
         <textarea
+          id="field-message"
           name="message"
           required
           rows={5}
@@ -158,10 +160,11 @@ function Field({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-apki-charcoal/70">
+      <label htmlFor={`field-${name}`} className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-apki-charcoal/75">
         {label}
       </label>
       <input
+        id={`field-${name}`}
         name={name}
         type={type}
         required={required}

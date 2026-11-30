@@ -145,7 +145,7 @@ export default function SnakeTimeline() {
                 >
                   {item.year}
                 </div>
-                <p className="mt-0.5 text-xs leading-snug text-apki-charcoal/70">
+                <p className="mt-0.5 text-xs leading-snug text-apki-charcoal/75">
                   {item.short}
                 </p>
               </div>
@@ -201,7 +201,7 @@ function Node({
         </div>
         <p
           className={`mt-1 text-xs leading-snug xl:text-sm ${
-            isCurrent ? "text-white/85" : "text-apki-charcoal/65"
+            isCurrent ? "text-white/85" : "text-apki-charcoal/75"
           }`}
         >
           {item.short}

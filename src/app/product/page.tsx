@@ -26,7 +26,7 @@ import { formatSize, getResource, resourceHref } from "@/lib/resources";
 export const metadata: Metadata = {
   title: "APKI 2200Li Portable Power Station | APKI",
   description:
-    "Full specifications for the APKI 2200Li ruggedised Portable Power Station — 2220Wh, pure sine wave AC, solar/vehicle/mains charging, built-in Wi-Fi and remote monitoring.",
+    "Specifications for the APKI 2200Li ruggedised portable power station: 2220Wh, pure sine wave AC, solar, vehicle and mains charging, built-in Wi-Fi.",
 };
 
 const images = [
@@ -159,13 +159,13 @@ export default function ProductPage() {
               <br />
               2200Li.
             </h1>
-            <p className="mt-6 max-w-md text-apki-charcoal/70">
+            <p className="mt-6 max-w-md text-apki-charcoal/75">
               A high-capacity, zero-emission power station independently
               tested at Queens Medical Centre, Nottingham, to keep dialysis
               machines, hospital beds, and respiratory equipment running —
               then built to deploy anywhere.
             </p>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">
+            <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
               <PixelUnionJack className="h-3.5 w-7 shrink-0" />
               Designed &amp; manufactured in the UK
             </div>
@@ -264,7 +264,7 @@ export default function ProductPage() {
             <h2 className="mt-4 font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
               Any livery. Any branding.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-apki-charcoal/70">
+            <p className="mx-auto mt-4 max-w-xl text-apki-charcoal/75">
               Standard humanitarian, defence, and emergency services liveries
               are available off the shelf — or we&apos;ll finish the unit in
               your organisation&apos;s own colours, markings, and branding.
@@ -309,7 +309,7 @@ export default function ProductPage() {
                     .filter((row) => group.labels.includes(row.label))
                     .map((row) => (
                       <div key={row.label} className="flex flex-col gap-1 py-3.5 sm:flex-row sm:gap-6">
-                        <div className="w-full shrink-0 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50 sm:w-52">
+                        <div className="w-full shrink-0 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75 sm:w-52">
                           {row.label}
                         </div>
                         <div className="text-sm text-apki-navy">{row.value}</div>
@@ -332,7 +332,7 @@ export default function ProductPage() {
             <h2 className="mt-4 font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
               Seven layers of built-in protection
             </h2>
-            <p className="mt-4 max-w-2xl text-apki-charcoal/70">
+            <p className="mt-4 max-w-2xl text-apki-charcoal/75">
               Alongside a built-in 30mA residual current device (RCD) to
               BS 7671 18th Edition.
             </p>
@@ -346,7 +346,7 @@ export default function ProductPage() {
                 <h3 className="mt-1 font-heading text-lg font-semibold text-apki-navy">
                   {layer.title}
                 </h3>
-                <p className="mt-2 text-sm text-apki-charcoal/70">{layer.text}</p>
+                <p className="mt-2 text-sm text-apki-charcoal/75">{layer.text}</p>
               </Reveal>
             ))}
           </div>
@@ -363,7 +363,7 @@ export default function ProductPage() {
             <h2 className="mt-4 font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
               Developed for vulnerable people during prolonged outages
             </h2>
-            <p className="mt-4 max-w-2xl text-apki-charcoal/70">
+            <p className="mt-4 max-w-2xl text-apki-charcoal/75">
               APKI power stations are built to run sensitive medical and welfare
               equipment through a prolonged power cut, silently, with zero
               emissions, low EMF and no maintenance. Every model charges from
@@ -384,23 +384,23 @@ export default function ProductPage() {
                   </h3>
                   <dl className="mt-5 space-y-3 text-sm">
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">Battery</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">Battery</dt>
                       <dd className="text-apki-navy">{m.chemistry}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">Capacity</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">Capacity</dt>
                       <dd className="text-apki-navy">{m.capacity}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">Weight</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">Weight</dt>
                       <dd className="text-apki-navy">{m.weight}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">Dimensions</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">Dimensions</dt>
                       <dd className="text-apki-navy">H335 × W320 × D235mm</dd>
                     </div>
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">GPS tracking</dt>
+                      <dt className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">GPS tracking</dt>
                       <dd className="text-apki-navy">{m.gps}</dd>
                     </div>
                   </dl>
@@ -408,7 +408,7 @@ export default function ProductPage() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 text-xs text-apki-charcoal/50">
+          <p className="mt-6 text-xs text-apki-charcoal/75">
             Need full specifications for another model?{" "}
             <Link href="/contact?enquiry=data-sheets" className="underline">
               Request the data sheet
@@ -428,7 +428,7 @@ export default function ProductPage() {
             <h2 className="mt-4 font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
               Charging &amp; storage bays
             </h2>
-            <p className="mt-4 max-w-2xl text-apki-charcoal/70">
+            <p className="mt-4 max-w-2xl text-apki-charcoal/75">
               APKI supplies and installs policy-compliant charging and storage
               bays, so units are ready when they are needed.
             </p>
@@ -512,7 +512,7 @@ export default function ProductPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-apki-charcoal/60">
+          <p className="mt-6 text-sm text-apki-charcoal/75">
             The declaration of conformity is available on request.{" "}
             <Link href="/resources" className="underline">
               All resources and policies
@@ -530,7 +530,7 @@ export default function ProductPage() {
             <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
               One differentiator, every sector
             </h2>
-            <p className="mt-4 max-w-2xl text-apki-charcoal/70">
+            <p className="mt-4 max-w-2xl text-apki-charcoal/75">
               Home care, utilities, emergency services, humanitarian aid, and
               defence all run medical devices in the field. That&apos;s where
               this reliability applies everywhere.
@@ -542,7 +542,7 @@ export default function ProductPage() {
                 <h3 className="font-heading text-lg font-semibold text-apki-navy">
                   {uc.title}
                 </h3>
-                <p className="mt-2 text-sm text-apki-charcoal/70">{uc.text}</p>
+                <p className="mt-2 text-sm text-apki-charcoal/75">{uc.text}</p>
               </Reveal>
             ))}
           </div>

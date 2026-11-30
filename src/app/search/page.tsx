@@ -14,7 +14,7 @@ export default function SearchPage() {
       <div className="mx-auto max-w-4xl px-6 lg:px-10">
         <h1 className="font-heading text-3xl font-bold text-apki-navy lg:text-4xl">Search</h1>
         <div className="mt-8">
-          <Suspense fallback={<p className="text-apki-charcoal/70">Loading…</p>}>
+          <Suspense fallback={<p className="text-apki-charcoal/75">Loading…</p>}>
             <SearchResults />
           </Suspense>
         </div>

@@ -15,6 +15,55 @@
   --font-heading: "Oswald", Arial, sans-serif;
 }
 
+
+/* Light/dark: follows the device setting. Colour roles are remapped here so
+   existing utility classes keep working; see the APKI brand pack. */
+:root {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #0b141c;
+    color: #e6ecf2;
+  }
+  .bg-white { background-color: #111f2b; }
+  .bg-white\/90 { background-color: rgb(11 20 28 / 0.9); }
+  .text-apki-navy { color: #e6ecf2; }
+  .text-apki-green { color: #7bcf55; }
+  [class*="text-apki-charcoal"] { color: rgb(230 236 242 / 0.78); }
+  .border-black\/5, .border-black\/10, .border-black\/15, .border-black\/20 {
+    border-color: rgb(255 255 255 / 0.14);
+  }
+  .divide-black\/10 > :not(:last-child) { border-color: rgb(255 255 255 / 0.14); }
+  .bg-apki-yellow, .bg-apki-yellow .text-apki-navy { color: #01233f; }
+  .bg-apki-green, .bg-apki-green .text-apki-green { color: #ffffff; }
+  .bg-\[\#f5f6f2\] { background-color: #0f1a24; }
+  html .legal-prose h2, html .legal-prose strong { color: #e6ecf2; }
+  html .legal-prose p, html .legal-prose ul { color: rgb(230 236 242 / 0.82); }
+  html .legal-prose a { color: #7bcf55; }
+  input, textarea, select { color: #e6ecf2; }
+  input::placeholder, textarea::placeholder { color: rgb(230 236 242 / 0.6); }
+}
+
+/* Visible keyboard focus on every interactive element */
+:focus-visible {
+  outline: 3px solid #28730a;
+  outline-offset: 2px;
+}
+@media (prefers-color-scheme: dark) {
+  :focus-visible { outline-color: #acab0f; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

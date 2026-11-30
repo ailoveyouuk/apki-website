@@ -158,20 +158,20 @@ export default function ProductShopPage() {
               <br />
               Power Station.
             </h1>
-            <p className="mt-6 max-w-lg text-apki-charcoal/70">
+            <p className="mt-6 max-w-lg text-apki-charcoal/75">
               The same power station supplied to UK electricity network
               operators to keep vulnerable households connected during
               outages — now available for your home, workplace or remote
               location.
             </p>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">
+            <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
               <PixelUnionJack className="h-3.5 w-7 shrink-0" />
               Designed &amp; manufactured in the UK
             </div>
 
             <BuyBox />
 
-            <p className="mt-6 text-xs text-apki-charcoal/50">
+            <p className="mt-6 text-xs text-apki-charcoal/75">
               Solar panels not supplied. Buying for an organisation or
               deployment?{" "}
               <Link href="/product" className="underline">
@@ -196,7 +196,7 @@ export default function ProductShopPage() {
                 <h3 className="font-heading text-lg font-semibold text-apki-navy">
                   {h.title}
                 </h3>
-                <p className="mt-2 text-sm text-apki-charcoal/70">{h.text}</p>
+                <p className="mt-2 text-sm text-apki-charcoal/75">{h.text}</p>
               </Reveal>
             ))}
           </div>
@@ -215,14 +215,14 @@ export default function ProductShopPage() {
               .filter((row) => shopSpecLabels.includes(row.label))
               .map((row) => (
                 <div key={row.label} className="flex flex-col gap-1 py-3.5 sm:flex-row sm:gap-6">
-                  <div className="w-full shrink-0 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50 sm:w-60">
+                  <div className="w-full shrink-0 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75 sm:w-60">
                     {row.label}
                   </div>
                   <div className="text-sm text-apki-navy">{row.value}</div>
                 </div>
               ))}
           </div>
-          <p className="mt-6 text-xs text-apki-charcoal/50">
+          <p className="mt-6 text-xs text-apki-charcoal/75">
             Certifications and test evidence are on our{" "}
             <Link href="/quality-compliance" className="underline">
               Quality &amp; Compliance

@@ -15,6 +15,10 @@ const shopOn = process.env.NEXT_PUBLIC_SHOP_ENABLED === "true";
 const clean = (s) =>
   s
     .replace(/&amp;/g, "&")
+    .replace(/&apos;|&#39;|&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&ndash;/g, "–")
+    .replace(/&pound;/g, "£")
     .replace(/&ldquo;|&rdquo;/g, '"')
     .replace(/&rsquo;|&lsquo;/g, "'")
     .replace(/&mdash;/g, "—")
@@ -31,11 +35,15 @@ function metaOf(src) {
 }
 
 // Visible text: JSX text nodes plus longer string literals (copy held in arrays).
+// Tailwind class lists held in string literals are styling, not copy.
+const looksLikeClasses = (t) =>
+  (t.match(/(?:^|\s)(?:[a-z]+:)*(?:flex|grid|block|hidden|relative|absolute|mx-auto|(?:p|m|px|py|mt|mb|gap|z|h|w|max-w|min-h|text|bg|border|rounded|items|justify|font|tracking|space-y|space-x|col-span|order|opacity|shadow|ring)-[\w\[\]./%-]+)(?=\s|$)/g) || []).length >= 2;
+
 function bodyOf(src) {
   const bits = [];
   for (const m of src.matchAll(/>([^<>{}]{3,})</g)) bits.push(m[1]);
-  for (const m of src.matchAll(/"((?:[^"\\\n]|\\.){40,})"/g)) bits.push(m[1]);
-  for (const m of src.matchAll(/`([^`$]{40,})`/g)) bits.push(m[1]);
+  for (const m of src.matchAll(/"((?:[^"\\\n]|\\.){40,})"/g)) if (!looksLikeClasses(m[1]) && !/[<>{}]/.test(m[1])) bits.push(m[1]);
+  for (const m of src.matchAll(/`([^`$]{40,})`/g)) if (!looksLikeClasses(m[1]) && !/[<>{}]/.test(m[1])) bits.push(m[1]);
   return clean(bits.join(" "))
     .replace(/\b(?:className|href|src|alt)=\S+/g, "")
     .slice(0, 8000);

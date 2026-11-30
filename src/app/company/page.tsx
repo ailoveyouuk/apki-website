@@ -11,7 +11,7 @@ import SnakeTimeline from "@/components/SnakeTimeline";
 export const metadata: Metadata = {
   title: "Company | APKI",
   description:
-    "From AP Kawasaki in 1994 to pioneers in energy equality — APKI's story, vision, and mission, trusted across UK utilities, home medical care, humanitarian aid, and defence deployment.",
+    "APKI's story from AP Kawasaki in 1994 to energy equality: trusted by UK utilities, home medical care, humanitarian aid and defence.",
 };
 
 const leadership = [
@@ -51,7 +51,7 @@ export default function CompanyPage() {
             UK&apos;s six energy networks, and ready to deploy for humanitarian aid
             and defence operations worldwide.
           </p>
-          <div className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">
+          <div className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
             <PixelUnionJack className="h-3.5 w-7 shrink-0" />
             Proudly British — designed and manufactured in Lincoln, UK
           </div>
@@ -73,7 +73,7 @@ export default function CompanyPage() {
             <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
               Our Journey
             </h2>
-            <p className="mt-4 max-w-lg text-apki-charcoal/70">
+            <p className="mt-4 max-w-lg text-apki-charcoal/75">
               Three decades, thirteen milestones — from generators and garden
               machinery to zero-emission power built for the field.
             </p>
@@ -142,7 +142,7 @@ export default function CompanyPage() {
                   <p className="text-sm font-semibold uppercase tracking-wide text-apki-green">
                     {person.title}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-apki-charcoal/70">
+                  <p className="mt-3 text-sm leading-relaxed text-apki-charcoal/75">
                     {person.bio}
                   </p>
                   <a
@@ -173,7 +173,7 @@ export default function CompanyPage() {
                 className="h-10 w-auto sm:h-12"
               />
             </div>
-            <p className="max-w-md text-sm text-apki-charcoal/70">
+            <p className="max-w-md text-sm text-apki-charcoal/75">
               APKI is proud to be supported by the{" "}
               <span className="font-semibold text-apki-navy">
                 Department for Business and Trade
@@ -192,7 +192,7 @@ export default function CompanyPage() {
             <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
               Latest from LinkedIn
             </h2>
-            <p className="mt-4 max-w-lg text-apki-charcoal/70">
+            <p className="mt-4 max-w-lg text-apki-charcoal/75">
               Updates from Alan, Lucy, and the APKI company page.
             </p>
           </Reveal>

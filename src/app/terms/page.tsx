@@ -3,7 +3,7 @@ import LegalLayout from "@/components/LegalLayout";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | APKI",
-  description: "Terms of use for the APK Industries Ltd website.",
+  description: "Terms of use for the APK Industries Ltd website, covering acceptable use, intellectual property, liability and governing law for visitors.",
 };
 
 export default function TermsPage() {

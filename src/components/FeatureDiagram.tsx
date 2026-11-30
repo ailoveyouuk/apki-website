@@ -234,7 +234,7 @@ function FeatureRow({
       <div className="text-sm font-semibold uppercase tracking-wide text-apki-navy">
         {feature.label}
       </div>
-      <p className="mt-1 max-w-[200px] text-xs leading-snug text-apki-charcoal/60">
+      <p className="mt-1 max-w-[200px] text-xs leading-snug text-apki-charcoal/75">
         {feature.sub}
       </p>
     </div>

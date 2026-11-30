@@ -84,11 +84,11 @@ function Results({ query, hits, failed }: { query: string; hits: SearchHit[] | n
   return (
       <div className="mt-8" aria-live="polite">
         {!query ? (
-          <p className="text-apki-charcoal/70">Search the site and every downloadable document, including the contents of the PDFs.</p>
+          <p className="text-apki-charcoal/75">Search the site and every downloadable document, including the contents of the PDFs.</p>
         ) : hits === null ? (
-          <p className="text-apki-charcoal/70">Searching…</p>
+          <p className="text-apki-charcoal/75">Searching…</p>
         ) : failed ? (
-          <p className="text-apki-charcoal/70">Search is unavailable right now. Try the <Link href="/resources" className="font-semibold text-apki-green underline">Resources page</Link> or <Link href="/contact" className="font-semibold text-apki-green underline">contact us</Link>.</p>
+          <p className="text-apki-charcoal/75">Search is unavailable right now. Try the <Link href="/resources" className="font-semibold text-apki-green underline">Resources page</Link> or <Link href="/contact" className="font-semibold text-apki-green underline">contact us</Link>.</p>
         ) : hits.length === 0 ? (
           <div className="text-apki-charcoal/80">
             <p>No results for &ldquo;{query}&rdquo;.</p>
@@ -99,7 +99,7 @@ function Results({ query, hits, failed }: { query: string; hits: SearchHit[] | n
           </div>
         ) : (
           <>
-            <p className="text-sm text-apki-charcoal/70">
+            <p className="text-sm text-apki-charcoal/75">
               {hits.length} result{hits.length === 1 ? "" : "s"} for &ldquo;{query}&rdquo;
             </p>
             <ul className="mt-4 divide-y divide-black/10 border-y border-black/10">
@@ -109,7 +109,7 @@ function Results({ query, hits, failed }: { query: string; hits: SearchHit[] | n
                   <li key={h.id} className="py-5">
                     <div className="flex flex-wrap items-center gap-3">
                       <span className={`rounded-sm px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ${TYPE_STYLE[h.type]}`}>{h.type}</span>
-                      {h.meta && <span className="text-xs text-apki-charcoal/60">{h.meta}</span>}
+                      {h.meta && <span className="text-xs text-apki-charcoal/75">{h.meta}</span>}
                     </div>
                     <h2 className="mt-2 text-lg font-semibold text-apki-navy">
                       {isFile ? (
@@ -119,7 +119,7 @@ function Results({ query, hits, failed }: { query: string; hits: SearchHit[] | n
                       )}
                     </h2>
                     <p className="mt-1 text-sm text-apki-charcoal/80">{h.snippet}</p>
-                    <p className="mt-1 text-xs text-apki-charcoal/50">{h.url}</p>
+                    <p className="mt-1 text-xs text-apki-charcoal/75">{h.url}</p>
                   </li>
                 );
               })}

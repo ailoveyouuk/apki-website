@@ -9,7 +9,7 @@ import { caseStudies, certifications, medicalTesting, partnerLogos } from "@/lib
 export const metadata: Metadata = {
   title: "Case Studies | APKI",
   description:
-    "Real-world evidence for the APKI Portable Power Station: independent testing on medical equipment at Queens Medical Centre, Nottingham, plus deployments across UK Distribution Network Operators.",
+    "Evidence for the APKI Portable Power Station: independent testing on medical equipment at Queens Medical Centre, Nottingham, and UK network operator deployments.",
 };
 
 export default function CaseStudiesPage() {
@@ -99,7 +99,7 @@ export default function CaseStudiesPage() {
                   <h3 className="mt-3 font-heading text-xl font-bold text-apki-navy">
                     {cs.title}
                   </h3>
-                  <p className="mt-1 text-xs uppercase tracking-wide text-apki-charcoal/50">
+                  <p className="mt-1 text-xs uppercase tracking-wide text-apki-charcoal/75">
                     {cs.org}
                   </p>
                   <p className="mt-4 flex-1 text-sm text-apki-charcoal/75">{cs.summary}</p>

@@ -143,7 +143,7 @@ export default function LiveryGallery() {
           <div className="mt-3 font-heading text-lg font-semibold text-apki-navy">
             {current.sector}
           </div>
-          <p className="mt-1 max-w-xs text-sm text-apki-charcoal/60">{current.caption}</p>
+          <p className="mt-1 max-w-xs text-sm text-apki-charcoal/75">{current.caption}</p>
         </div>
       </div>
     </div>

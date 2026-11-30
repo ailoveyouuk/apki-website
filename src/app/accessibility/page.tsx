@@ -3,7 +3,7 @@ import LegalLayout from "@/components/LegalLayout";
 
 export const metadata: Metadata = {
   title: "Accessibility Statement | APKI",
-  description: "Our approach to making this website accessible to all users.",
+  description: "How APK Industries Ltd works to make this website accessible to everyone, the standards we follow, and how to report a problem.",
 };
 
 export default function AccessibilityPage() {

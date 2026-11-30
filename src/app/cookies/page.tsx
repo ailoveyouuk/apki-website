@@ -4,7 +4,7 @@ import { ANALYTICS_ENABLED } from "@/lib/analytics";
 
 export const metadata: Metadata = {
   title: "Cookie Policy | APKI",
-  description: "How this website uses cookies and similar technologies.",
+  description: "How the APK Industries Ltd website uses cookies and similar technologies, what each does, and how to accept, decline or change your choice.",
 };
 
 export default function CookiesPage() {

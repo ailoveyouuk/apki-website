@@ -100,7 +100,7 @@ export default function QualityCompliancePage() {
       {/* Recognised marks — the actual badges, not just the standard names */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
-          <p className="mb-8 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">
+          <p className="mb-8 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
             Recognised Certification Marks
           </p>
           <PartnerLogos items={partnerLogos.certifications} />
@@ -117,8 +117,8 @@ export default function QualityCompliancePage() {
                   <h2 className="font-heading text-xl font-bold text-apki-navy">
                     {cert.standard}
                   </h2>
-                  <p className="mt-2 text-sm text-apki-charcoal/70">{cert.scope}</p>
-                  <dl className="mt-4 space-y-1 text-xs text-apki-charcoal/60">
+                  <p className="mt-2 text-sm text-apki-charcoal/75">{cert.scope}</p>
+                  <dl className="mt-4 space-y-1 text-xs text-apki-charcoal/75">
                     <div className="flex gap-2">
                       <dt className="font-semibold uppercase tracking-wide">Certificate no.</dt>
                       <dd>{cert.certNumber}</dd>
@@ -130,7 +130,7 @@ export default function QualityCompliancePage() {
                     <div className="flex gap-2">
                       <dt className="font-semibold uppercase tracking-wide">Valid</dt>
                       <dd>
-                        {cert.initialCertification} – {cert.expiry}
+                        {cert.initialCertification} to {cert.expiry}
                       </dd>
                     </div>
                   </dl>
@@ -204,13 +204,13 @@ export default function QualityCompliancePage() {
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="grid gap-12 sm:grid-cols-2">
             <div>
-              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50 sm:text-left">
+              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75 sm:text-left">
                 Clinical Testing Partner
               </p>
               <PartnerLogos items={partnerLogos.clinical} caption={false} />
             </div>
             <div>
-              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50 sm:text-left">
+              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75 sm:text-left">
                 Government &amp; Industry Support
               </p>
               <PartnerLogos items={partnerLogos.government} caption={false} />

@@ -30,7 +30,7 @@ export default function PartnerLogos({
             />
           </div>
           {caption && (
-            <p className="mt-2 text-center text-xs font-medium leading-snug text-apki-charcoal/55">
+            <p className="mt-2 text-center text-xs font-medium leading-snug text-apki-charcoal/75">
               {item.name}
             </p>
           )}

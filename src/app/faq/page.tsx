@@ -54,43 +54,59 @@ const faqs = [
 
 export default function FaqPage() {
   return (
-    <section className="relative overflow-hidden bg-white py-20 lg:py-28">
-      <PixelField />
-      <div className="relative z-10 mx-auto max-w-3xl px-6 lg:px-10">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-apki-green">
-          Support
-        </p>
-        <h1 className="mt-4 font-heading text-4xl font-bold text-apki-navy sm:text-5xl">
-          Frequently asked questions.
-        </h1>
-        <p className="mt-5 max-w-xl text-apki-charcoal/75">
-          Can&apos;t find what you&apos;re looking for?{" "}
-          <Link href="/contact" className="text-apki-green hover:underline">
-            Get in touch
-          </Link>{" "}
-          and we&apos;ll answer directly.
-        </p>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }),
+        }}
+      />
+      <section className="relative overflow-hidden bg-white py-20 lg:py-28">
+        <PixelField />
+        <div className="relative z-10 mx-auto max-w-3xl px-6 lg:px-10">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-apki-green">
+            Support
+          </p>
+          <h1 className="mt-4 font-heading text-4xl font-bold text-apki-navy sm:text-5xl">
+            Frequently asked questions.
+          </h1>
+          <p className="mt-5 max-w-xl text-apki-charcoal/75">
+            Can&apos;t find what you&apos;re looking for?{" "}
+            <Link href="/contact" className="text-apki-green hover:underline">
+              Get in touch
+            </Link>{" "}
+            and we&apos;ll answer directly.
+          </p>
 
-        <div className="mt-14 divide-y divide-black/10 border-t border-black/10">
-          {faqs.map((item, i) => (
-            <Reveal key={item.q} delay={i * 60}>
-              <details className="faq-item py-5">
-                <summary className="flex items-center justify-between gap-4">
-                  <span className="font-heading text-base font-semibold text-apki-navy sm:text-lg">
-                    {item.q}
-                  </span>
-                  <span className="faq-icon shrink-0 text-2xl font-light text-apki-green">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-apki-charcoal/70">
-                  {item.a}
-                </p>
-              </details>
-            </Reveal>
-          ))}
+          <div className="mt-14 divide-y divide-black/10 border-t border-black/10">
+            {faqs.map((item, i) => (
+              <Reveal key={item.q} delay={i * 60}>
+                <details className="faq-item py-5">
+                  <summary className="flex items-center justify-between gap-4">
+                    <span className="font-heading text-base font-semibold text-apki-navy sm:text-lg">
+                      {item.q}
+                    </span>
+                    <span className="faq-icon shrink-0 text-2xl font-light text-apki-green">
+                      +
+                    </span>
+                  </summary>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-apki-charcoal/75">
+                    {item.a}
+                  </p>
+                </details>
+              </Reveal>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

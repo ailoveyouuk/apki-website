@@ -58,7 +58,7 @@ export default function Home() {
             — then engineered to charge from anywhere and deploy everywhere,
             from a UK base to the rest of the world.
           </p>
-          <div className="mt-5 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">
+          <div className="mt-5 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
             <PixelUnionJack className="h-3.5 w-7 shrink-0" />
             Designed &amp; manufactured in Britain
           </div>
@@ -209,7 +209,7 @@ export default function Home() {
             <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
               Three decades in the making
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-apki-charcoal/70">
+            <p className="mx-auto mt-4 max-w-lg text-apki-charcoal/75">
               From generators and garden machinery to zero-emission power
               built for the field.
             </p>
@@ -237,7 +237,7 @@ export default function Home() {
             <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
               One differentiator, every sector.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-apki-charcoal/70">
+            <p className="mx-auto mt-4 max-w-xl text-apki-charcoal/75">
               Home care, emergency response, humanitarian aid, and defence all
               rely on the same category of equipment in the field — medical
               devices. That&apos;s exactly what APKI is independently proven
@@ -257,7 +257,7 @@ export default function Home() {
                 <h3 className="mt-4 font-heading text-lg font-semibold text-apki-navy">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-apki-charcoal/70">{item.text}</p>
+                <p className="mt-2 text-sm text-apki-charcoal/75">{item.text}</p>
               </Reveal>
             ))}
           </div>
@@ -323,25 +323,25 @@ export default function Home() {
 
           <div className="mt-14 space-y-12">
             <div>
-              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">
+              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
                 UK Energy Network Partners
               </p>
               <PartnerLogos items={partnerLogos.energyNetworks} />
             </div>
             <div>
-              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">
+              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
                 Clinical Testing Partner
               </p>
               <PartnerLogos items={partnerLogos.clinical} />
             </div>
             <div>
-              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">
+              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
                 Certifications &amp; Compliance
               </p>
               <PartnerLogos items={partnerLogos.certifications} />
             </div>
             <div>
-              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/50">
+              <p className="mb-5 text-center text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
                 Government &amp; Industry Support
               </p>
               <PartnerLogos items={partnerLogos.government} />
@@ -393,7 +393,7 @@ function Stat({
       <div className="font-heading text-4xl font-bold text-apki-green">
         <CountUp to={to} decimals={decimals} prefix={prefix} suffix={suffix} delay={150} />
       </div>
-      <p className="mt-2 text-sm text-apki-charcoal/70">{label}</p>
+      <p className="mt-2 text-sm text-apki-charcoal/75">{label}</p>
     </Reveal>
   );
 }

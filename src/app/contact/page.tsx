@@ -38,10 +38,10 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-10">
-            <p className="text-sm font-semibold uppercase tracking-wide text-apki-charcoal/50">
+            <p className="text-sm font-semibold uppercase tracking-wide text-apki-charcoal/75">
               Registered on procurement platforms
             </p>
-            <p className="mt-2 text-sm text-apki-charcoal/70">
+            <p className="mt-2 text-sm text-apki-charcoal/75">
               Achilles · SAP Ariba · GoSupply · JAGGAER
             </p>
           </div>

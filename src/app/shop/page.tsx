@@ -45,7 +45,7 @@ export default function ShopPage() {
               <h2 className="font-heading text-2xl font-bold text-apki-navy">
                 {PRODUCT.name}
               </h2>
-              <p className="mt-3 text-sm text-apki-charcoal/70">{PRODUCT.description}</p>
+              <p className="mt-3 text-sm text-apki-charcoal/75">{PRODUCT.description}</p>
               <span className="mt-6 inline-block text-sm font-semibold uppercase tracking-wide text-apki-green">
                 View product ↗
               </span>

@@ -25,7 +25,7 @@ export default function BuyForm({
         });
       }}
     >
-      <label className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/60">
+      <label className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
         Quantity
         <select
           name="quantity"
