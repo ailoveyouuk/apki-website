@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
       </p>
       <ul>
         <li>
-          Business contact details submitted through our enquiry form —
+          Business contact details submitted through our enquiry form;
           name, organisation, email address, phone number, and the content of
           your message.
         </li>

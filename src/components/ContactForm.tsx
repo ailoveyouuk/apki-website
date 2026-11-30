@@ -50,7 +50,7 @@ export default function ContactForm() {
         </h3>
         <p className="mt-2 text-sm text-apki-charcoal/75">
           We&apos;ve drafted a message to the APKI team with your details filled
-          in — just hit send from there. If nothing opened, email us directly at{" "}
+          in; just hit send from there. If nothing opened, email us directly at{" "}
           <a href={`mailto:${RECIPIENT}`} className="underline">
             {RECIPIENT}
           </a>
@@ -74,7 +74,7 @@ export default function ContactForm() {
         const interest = data.get("interest") as string;
         const message = data.get("message") as string;
 
-        const subject = `Website enquiry — ${interest}`;
+        const subject = `Website enquiry: ${interest}`;
         const body = [
           `Name: ${name}`,
           `Organisation: ${organisation}`,

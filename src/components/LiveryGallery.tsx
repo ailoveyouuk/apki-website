@@ -25,7 +25,7 @@ const LIVERIES: Livery[] = [
   {
     src: "/images/liveries/aid-2.jpg",
     alt: "APKI 2200Li in a custom white and yellow 'AID' branded livery",
-    sector: "Humanitarian Aid — custom branding",
+    sector: "Humanitarian Aid: custom branding",
     caption: "Your organisation's own name and colours, applied the same way.",
     bitmap: CROSS_CIRCLE,
   },
@@ -39,21 +39,21 @@ const LIVERIES: Livery[] = [
   {
     src: "/images/liveries/ambulance.jpg",
     alt: "APKI 2200Li in a green and yellow battenburg ambulance livery",
-    sector: "Emergency Services — Ambulance",
+    sector: "Emergency Services: Ambulance",
     caption: "Battenburg-style markings used by ambulance services worldwide.",
     bitmap: AMBULANCE,
   },
   {
     src: "/images/liveries/fire.jpg",
     alt: "APKI 2200Li in a red and yellow battenburg fire and rescue livery",
-    sector: "Emergency Services — Fire & Rescue",
+    sector: "Emergency Services: Fire & Rescue",
     caption: "Battenburg-style markings used by fire and rescue services worldwide.",
     bitmap: FLAME,
   },
   {
     src: "/images/liveries/police.jpg",
     alt: "APKI 2200Li in a blue and yellow battenburg police livery",
-    sector: "Emergency Services — Police",
+    sector: "Emergency Services: Police",
     caption: "Battenburg-style markings used by police services worldwide.",
     bitmap: SHIELD,
   },

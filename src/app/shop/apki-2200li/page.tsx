@@ -11,7 +11,7 @@ import { PRODUCT, PRODUCT_URL, shopEnabled } from "@/lib/shop";
 
 export function generateMetadata(): Metadata {
   return {
-    title: `${PRODUCT.name} — 2,220Wh Home Emergency Power Backup`,
+    title: `${PRODUCT.name}: 2,220Wh Home Emergency Power Backup`,
     description: PRODUCT.description,
     alternates: { canonical: PRODUCT_URL },
     // Keep the page out of Google until the shop is genuinely live.
@@ -22,7 +22,7 @@ export function generateMetadata(): Metadata {
 const highlights = [
   {
     title: "2,220Wh of backup power",
-    text: "2,000W rated output with 230V 50Hz pure sine wave AC. Runs household essentials, tools and electronics through a power cut — no fuel, fumes or engine noise.",
+    text: "2,000W rated output with 230V 50Hz pure sine wave AC. Runs household essentials, tools and electronics through a power cut; no fuel, fumes or engine noise.",
   },
   {
     title: "UK sockets, USB-C and 12V",
@@ -161,7 +161,7 @@ export default function ProductShopPage() {
             <p className="mt-6 max-w-lg text-apki-charcoal/75">
               The same power station supplied to UK electricity network
               operators to keep vulnerable households connected during
-              outages — now available for your home, workplace or remote
+              outages; now available for your home, workplace or remote
               location.
             </p>
             <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">

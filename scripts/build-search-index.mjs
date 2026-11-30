@@ -64,7 +64,7 @@ const SHOP_ONLY = new Set(["/shop", "/shop/apki-2200li", "/delivery-returns"]);
 const FALLBACK = {
   "/": { title: "Home", description: "APKI ruggedised portable power stations." },
   "/shop": { title: "Shop", description: "Buy the APKI 2200Li portable power station." },
-  "/shop/apki-2200li": { title: "APKI 2200Li — buy online", description: "Order the APKI 2200Li portable power station with delivery and returns." },
+  "/shop/apki-2200li": { title: "APKI 2200Li: buy online", description: "Order the APKI 2200Li portable power station with delivery and returns." },
   "/delivery-returns": { title: "Delivery & returns", description: "Delivery, returns and warranty information." },
 };
 // Extra words people use that the page copy may not.

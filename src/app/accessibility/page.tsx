@@ -27,7 +27,7 @@ export default function AccessibilityPage() {
           contact form and navigation menu.
         </li>
         <li>
-          Respect your device or browser setting for reduced motion —
+          Respect your device or browser setting for reduced motion;
           animated elements on this site are minimised or disabled
           accordingly.
         </li>

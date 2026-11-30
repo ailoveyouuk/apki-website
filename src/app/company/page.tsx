@@ -19,7 +19,7 @@ const leadership = [
     initials: "AG",
     name: "Alan Greig",
     title: "Founder",
-    bio: "Alan founded APKI in response to a challenge from the Energy Innovation Centre, on behalf of three UK Distribution Network Operators: build a fully compliant portable power solution, with no compromises. That challenge became the APKI 2200Li, now trusted by four of the UK's six DNOs — and Alan leads the company's work across humanitarian aid, NGO, and defence deployment worldwide.",
+    bio: "Alan founded APKI in response to a challenge from the Energy Innovation Centre, on behalf of three UK Distribution Network Operators: build a fully compliant portable power solution, with no compromises. That challenge became the APKI 2200Li, now trusted by four of the UK's six DNOs; and Alan leads the company's work across humanitarian aid, NGO, and defence deployment worldwide.",
     linkedin: "https://www.linkedin.com/in/apkindustries/",
   },
   {
@@ -47,13 +47,13 @@ export default function CompanyPage() {
             APK Industries began in generators and garden machinery. Three decades
             later, it&apos;s a UKAS-accredited manufacturer of zero-emission portable
             power, independently tested at Queens Medical Centre, Nottingham, to
-            keep life-critical medical equipment running — trusted by four of the
+            keep life-critical medical equipment running; trusted by four of the
             UK&apos;s six energy networks, and ready to deploy for humanitarian aid
             and defence operations worldwide.
           </p>
           <div className="mt-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
             <PixelUnionJack className="h-3.5 w-7 shrink-0" />
-            Proudly British — designed and manufactured in Lincoln, UK
+            Proudly British; designed and manufactured in Lincoln, UK
           </div>
           <a
             href="https://www.linkedin.com/company/apk-industries-ltd"
@@ -74,7 +74,7 @@ export default function CompanyPage() {
               Our Journey
             </h2>
             <p className="mt-4 max-w-lg text-apki-charcoal/75">
-              Three decades, thirteen milestones — from generators and garden
+              Three decades, thirteen milestones; from generators and garden
               machinery to zero-emission power built for the field.
             </p>
           </Reveal>
@@ -97,7 +97,7 @@ export default function CompanyPage() {
               Our vision is to be the global leader in sustainable innovation in
               the portable power sector. We know through feedback from DNOs,
               carers, and patients how vital our equipment is in safeguarding
-              life-critical care at home — and we bring that same reliability to
+              life-critical care at home; and we bring that same reliability to
               humanitarian aid work worldwide, so that more people can access
               safe, resilient power.
             </p>
@@ -111,8 +111,8 @@ export default function CompanyPage() {
               Our mission is simple. We believe that access to energy is a fundamental
               right, not a privilege. With this in mind, we strive to be a catalyst for
               positive change in the energy sector. Through cross-industry
-              collaboration, extensive independent testing — including on real
-              medical equipment at Queens Medical Centre, Nottingham — and innovative
+              collaboration, extensive independent testing, including on real
+              medical equipment at Queens Medical Centre, Nottingham, and innovative
               product design, we create state-of-the-art technology to facilitate
               reliable, clean energy outputs in even the most demanding conditions.
             </p>
@@ -167,7 +167,7 @@ export default function CompanyPage() {
             <div className="pixel-frame bg-[#f5f6f2] p-5">
               <Image
                 src="/images/dbt-great-logo.png"
-                alt="Department for Business and Trade — GREAT Britain & Northern Ireland"
+                alt="Department for Business and Trade: GREAT Britain & Northern Ireland"
                 width={900}
                 height={235}
                 className="h-10 w-auto sm:h-12"
@@ -220,7 +220,7 @@ export default function CompanyPage() {
           <p className="mt-4 text-apki-charcoal/75">
             We work with NGOs, charities, aid agencies, intergovernmental
             organisations, emergency services, and government and defence
-            bodies who need mobile power that can save the day in a pinch —
+            bodies who need mobile power that can save the day in a pinch;
             wherever that day happens.
           </p>
         </div>

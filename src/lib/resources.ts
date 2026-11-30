@@ -16,7 +16,7 @@ export const resources: Resource[] = [
   {
     "slug": "user-manual-serial-above-002392",
     "group": "Product documentation",
-    "title": "User manual \u2014 serial numbers above 002392",
+    "title": "User manual: serial numbers above 002392",
     "description": "Safety, operating and charging instructions for current units.",
     "pages": 2,
     "sizeKb": 1009
@@ -24,7 +24,7 @@ export const resources: Resource[] = [
   {
     "slug": "user-manual-english-impaired-vision",
     "group": "Product documentation",
-    "title": "User manual \u2014 English (impaired vision)",
+    "title": "User manual: English (impaired vision)",
     "description": "Safety, operating and charging instructions. April 2024 issue.",
     "pages": 2,
     "sizeKb": 1020

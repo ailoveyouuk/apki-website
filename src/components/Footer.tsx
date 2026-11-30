@@ -19,7 +19,7 @@ export default function Footer() {
               />
             </Link>
             <p className="mt-3 max-w-xs text-sm text-white/70">
-              Pioneers in Energy Equality. Ruggedised, zero-emission portable power —
+              Pioneers in Energy Equality. Ruggedised, zero-emission portable power;
               built for the moments when power failure is not an option.
             </p>
             <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-white/60">
@@ -51,8 +51,8 @@ export default function Footer() {
               Compliance
             </div>
             <ul className="mt-3 space-y-2 text-sm text-white/80">
-              <li>ISO 9001 — Quality Management</li>
-              <li>ISO 14001 — Environmental Management</li>
+              <li>ISO 9001: Quality Management</li>
+              <li>ISO 14001: Environmental Management</li>
               <li>UKAS Accredited Testing</li>
               <li>RoHS · CE · UKCA</li>
               <li>WEEE Take-Back Scheme</li>
@@ -111,7 +111,7 @@ export default function Footer() {
             <div className="rounded-sm bg-white px-4 py-2.5">
               <Image
                 src="/images/dbt-great-logo.png"
-                alt="Department for Business and Trade — GREAT Britain & Northern Ireland"
+                alt="Department for Business and Trade: GREAT Britain & Northern Ireland"
                 width={900}
                 height={235}
                 className="h-7 w-auto sm:h-8"

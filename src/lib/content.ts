@@ -22,7 +22,7 @@ export const timeline = [
   {
     year: "Spring 2021",
     short: "EIC clean energy challenge",
-    text: "The EIC calls for innovation in clean energy — clean generators to support vulnerable people during power outages. APKI responds.",
+    text: "The EIC calls for innovation in clean energy; clean generators to support vulnerable people during power outages. APKI responds.",
   },
   {
     year: "Summer 2021",
@@ -37,7 +37,7 @@ export const timeline = [
   {
     year: "Winter 2023",
     short: "First DNO contract",
-    text: "APKI moves to business-as-usual with Northern Powergrid — its first UK DNO contract. Other DNOs follow.",
+    text: "APKI moves to business-as-usual with Northern Powergrid; its first UK DNO contract. Other DNOs follow.",
   },
   {
     year: "Spring 2023",
@@ -69,7 +69,7 @@ export const timeline = [
 export const specs = [
   { label: "Model", value: "APKI 2200Li" },
   { label: "Rated Power / Continuous Power", value: "2000W / 2220Wh" },
-  { label: "Capacity", value: "2220Wh — 600,000mAh" },
+  { label: "Capacity", value: "2220Wh (600,000mAh)" },
   { label: "Battery Type", value: "Lithium-ion" },
   { label: "AC Charge Input", value: "CC/CV 25.5V/8A, 200W max" },
   { label: "Vehicle (12/24V) Charge Input", value: "8A max, 200W" },
@@ -77,7 +77,7 @@ export const specs = [
   { label: "AC Output", value: "230V 50Hz Pure Sine Wave" },
   { label: "USB Output", value: "5V/2.4A max" },
   { label: "USB 3.0", value: "5V/3A, 9V/2A, 12V/1.5A" },
-  { label: "Type-C Output", value: "PD60W — 5V/3A, 12V/3A, 15V/3A, 20V/3A" },
+  { label: "Type-C Output", value: "PD60W: 5V/3A, 12V/3A, 15V/3A, 20V/3A" },
   { label: "Weight / Dimensions", value: "18.9kg / H335 × W320 × D235mm" },
   { label: "Recharge Time (30–70%)", value: "≈ 3 hours" },
   { label: "Recharge Time (0–100%)", value: "≤ 10 hours" },
@@ -89,8 +89,8 @@ export const compliance = [
   "Low Voltage Directive: EN62368-1, EN62133 2014/35/EU",
   "EMC: BS EN 61000-6-2/-3, EN55032:2015+A1:2020, EN55035:2017+A11:2020",
   "Product Safety: BS EN 60950-1, BS EN 62133 (1 & 2), BS EN 62368-1, IEC 60083",
-  "ISO 9001 — Quality Management (UKAS / British Assessment Bureau)",
-  "ISO 14001 — Environmental Management (UKAS / British Assessment Bureau)",
+  "ISO 9001: Quality Management (UKAS / British Assessment Bureau)",
+  "ISO 14001: Environmental Management (UKAS / British Assessment Bureau)",
   "UK CA / UKNI / CE marked",
   "Third-party UKAS test house (PPS), CNAS-accredited test house (battery pack)",
 ];
@@ -127,7 +127,7 @@ export const medicalTesting = {
   headline:
     "Third-party tested on the full range of medical equipment used in UK home care settings.",
   detail:
-    "The APKI 2200Li is third-party tested and certified to every standard required to operate medical equipment, and independently tested at Queens Medical Centre, Nottingham, on the real devices it's built to power — not simulated loads. To APKI's knowledge, it is the only portable power station tested across the complete range of medical equipment used in UK home settings.",
+    "The APKI 2200Li is third-party tested and certified to every standard required to operate medical equipment, and independently tested at Queens Medical Centre, Nottingham, on the real devices it's built to power; not simulated loads. To APKI's knowledge, it is the only portable power station tested across the complete range of medical equipment used in UK home settings.",
   equipment: [
     "Home dialysis machines",
     "Electrically powered hospital beds",
@@ -161,12 +161,12 @@ export const sectors = [
   },
   {
     title: "Emergency Services",
-    text: "Ambulance stations and triage points run the same oxygen, monitoring, and infusion equipment — proven medical-grade reliability, on demand.",
+    text: "Ambulance stations and triage points run the same oxygen, monitoring, and infusion equipment; proven medical-grade reliability, on demand.",
     bitmap: "AMBULANCE",
   },
   {
     title: "Humanitarian Aid & NGOs",
-    text: "Field clinics and displacement camps depend on cold-chain vaccine storage, dialysis, and respiratory support — the exact equipment APKI is proven on.",
+    text: "Field clinics and displacement camps depend on cold-chain vaccine storage, dialysis, and respiratory support; the exact equipment APKI is proven on.",
     bitmap: "CROSS_CIRCLE",
   },
   {
@@ -181,7 +181,7 @@ export const sectors = [
 export const universalPower = {
   headline: "Any source. Any rating. Any country.",
   detail:
-    "Grid mains, solar PV, a 12/24V vehicle, or a generator — the APKI 2200Li accepts a wide voltage and frequency range and outputs clean, silent AC regardless of the local supply standard. The same unit that's proven on medical equipment in a UK home works on the power available at a field hospital, a disaster response site, or a deployment anywhere in the world.",
+    "Grid mains, solar PV, a 12/24V vehicle, or a generator; the APKI 2200Li accepts a wide voltage and frequency range and outputs clean, silent AC regardless of the local supply standard. The same unit that's proven on medical equipment in a UK home works on the power available at a field hospital, a disaster response site, or a deployment anywhere in the world.",
 };
 
 export const caseStudies = [
@@ -189,21 +189,21 @@ export const caseStudies = [
     title: "Home dialysis, uninterrupted",
     org: "Northern Powergrid customer",
     summary:
-      "A patient on home dialysis was loaned an APKI 2200Li during a power cut. It powered the dialysis machine, home router, and phone charging — a combined load of around 150 watts, using only 25% of the unit's capacity over the full session. The treatment continued safely at home, and the household later asked to purchase their own unit.",
+      "A patient on home dialysis was loaned an APKI 2200Li during a power cut. It powered the dialysis machine, home router, and phone charging; a combined load of around 150 watts, using only 25% of the unit's capacity over the full session. The treatment continued safely at home, and the household later asked to purchase their own unit.",
     tag: "Medical continuity",
   },
   {
     title: "Palliative care, safeguarded",
     org: "DNO welfare deployment",
     summary:
-      "A carer supporting a palliative patient relies on an electric hospital bed and mattress to reposition their relative every two hours. During a prolonged outage, care was interrupted for around five hours waiting on backup power — revealing why pre-positioned, ruggedised units matter more than reactive supply.",
+      "A carer supporting a palliative patient relies on an electric hospital bed and mattress to reposition their relative every two hours. During a prolonged outage, care was interrupted for around five hours waiting on backup power; revealing why pre-positioned, ruggedised units matter more than reactive supply.",
     tag: "Complex care at home",
   },
   {
     title: "£20,000 in medicine, protected",
     org: "Scottish Power customer",
     summary:
-      "A vulnerable household stores high-value, temperature-sensitive medicines in a domestic fridge. A loaned APKI unit prevented a cold-chain breach during an outage — the household described it as 'fantastic' and sought to buy their own for future resilience.",
+      "A vulnerable household stores high-value, temperature-sensitive medicines in a domestic fridge. A loaned APKI unit prevented a cold-chain breach during an outage; the household described it as 'fantastic' and sought to buy their own for future resilience.",
     tag: "Cold-chain protection",
   },
 ];
@@ -250,7 +250,7 @@ export const partnerLogos: {
   ],
   government: [
     {
-      name: "Department for Business & Trade — GREAT Britain & Northern Ireland",
+      name: "Department for Business & Trade: GREAT Britain & Northern Ireland",
       src: "/images/partners/dbt-great.png",
       width: 1149,
       height: 300,

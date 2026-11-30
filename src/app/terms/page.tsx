@@ -15,7 +15,7 @@ export default function TermsPage() {
         Industries Ltd (&ldquo;APKI&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;),
         company number 07071667, registered office at Sparkhouse, Rope Walk,
         Lincoln LN6 7DQ, United Kingdom. By using this site, you accept these
-        terms. This is a marketing and information site — it does not itself
+        terms. This is a marketing and information site; it does not itself
         process orders or sales, which are handled separately by agreement
         with our commercial team.
       </p>
@@ -24,7 +24,7 @@ export default function TermsPage() {
       <p>
         You may view, download, and print content from this site for your own
         information or for evaluating our products and services. You must not
-        misuse the site — including attempting to gain unauthorised access,
+        misuse the site, including attempting to gain unauthorised access,
         scraping content at scale, or using it in any way that could damage,
         disable, or impair it.
       </p>

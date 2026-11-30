@@ -87,7 +87,7 @@ export default function Analytics() {
             <label className="flex items-start gap-3">
               <input type="checkbox" checked disabled className="mt-1" />
               <span>
-                <strong>Strictly necessary</strong> — always on; needed for the
+                <strong>Strictly necessary</strong>: always on; needed for the
                 site to work.
               </span>
             </label>
@@ -99,7 +99,7 @@ export default function Analytics() {
                 className="mt-1"
               />
               <span>
-                <strong>Analytics</strong> — page views and how visitors use the
+                <strong>Analytics</strong>: page views and how visitors use the
                 site, in aggregate (Google Analytics).
               </span>
             </label>
@@ -111,7 +111,7 @@ export default function Analytics() {
                 className="mt-1"
               />
               <span>
-                <strong>Advertising &amp; personalisation</strong> — lets Google
+                <strong>Advertising &amp; personalisation</strong>: lets Google
                 provide audience and demographic insights and show relevant ads.
               </span>
             </label>

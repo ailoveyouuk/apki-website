@@ -6,7 +6,7 @@ import { PRODUCT, PRODUCT_PATH, shopEnabled } from "@/lib/shop";
 
 export function generateMetadata(): Metadata {
   return {
-    title: "Shop — APKI Portable Power Stations",
+    title: "Shop: APKI Portable Power Stations",
     description:
       "Buy the UK-made APKI 2200Li portable power station direct from the manufacturer.",
     alternates: { canonical: "/shop" },

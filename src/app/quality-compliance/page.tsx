@@ -48,7 +48,7 @@ export default function QualityCompliancePage() {
             Quality &amp; Compliance
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-apki-charcoal/75">
-            Every APKI unit is fully compliant — reducing procurement risk and
+            Every APKI unit is fully compliant; reducing procurement risk and
             paperwork for decision-makers, whether you&apos;re an NHS or home-care
             buyer, a UK utility, an NGO procurement office, or a defence logistics
             team.

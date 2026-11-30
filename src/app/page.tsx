@@ -51,11 +51,11 @@ export default function Home() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg font-medium leading-snug text-apki-charcoal/90 sm:text-xl">
             The APKI 2200Li is independently tested on the real medical
-            equipment it&apos;s built to power —{" "}
+            equipment it&apos;s built to power:{" "}
             <span className="text-apki-navy">
               dialysis machines, hospital beds, oxygen concentrators
-            </span>{" "}
-            — then engineered to charge from anywhere and deploy everywhere,
+            </span>;{" "}
+            then engineered to charge from anywhere and deploy everywhere,
             from a UK base to the rest of the world.
           </p>
           <div className="mt-5 flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
@@ -160,7 +160,7 @@ export default function Home() {
             {[
               {
                 title: "Grid / Mains",
-                text: "Any voltage, frequency, or connector standard — accepts what the local grid provides.",
+                text: "Any voltage, frequency, or connector standard; accepts what the local grid provides.",
                 bitmap: PLUG,
                 color: "#ffffff",
               },
@@ -239,7 +239,7 @@ export default function Home() {
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-apki-charcoal/75">
               Home care, emergency response, humanitarian aid, and defence all
-              rely on the same category of equipment in the field — medical
+              rely on the same category of equipment in the field; medical
               devices. That&apos;s exactly what APKI is independently proven
               on.
             </p>
@@ -358,7 +358,7 @@ export default function Home() {
           </h2>
           <p className="mx-auto mt-4 max-w-md text-white/85">
             Proven on real medical equipment at Queens Medical Centre,
-            Nottingham — and ready for utilities, emergency services,
+            Nottingham; and ready for utilities, emergency services,
             humanitarian, and defence deployment. Talk to us.
           </p>
           <Link

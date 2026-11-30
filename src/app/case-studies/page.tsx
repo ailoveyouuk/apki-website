@@ -28,7 +28,7 @@ export default function CaseStudiesPage() {
             Since 2021, APKI units have been supplied to four of the UK&apos;s six
             Distribution Network Operators as part of welfare support for vulnerable,
             Priority Services Register customers during power outages. These are not
-            simulations — they are documented, real-world outcomes, backed by
+            simulations; they are documented, real-world outcomes, backed by
             independent testing on the medical equipment itself.
           </p>
         </div>
@@ -117,7 +117,7 @@ export default function CaseStudiesPage() {
           </h2>
           <p className="mt-4 text-apki-charcoal/75">
             Home care, utilities, emergency services, humanitarian aid, and
-            defence aren&apos;t separate markets for APKI — they&apos;re
+            defence aren&apos;t separate markets for APKI; they&apos;re
             different settings for the same underlying demand: medical
             equipment that has to keep running when the power fails. A unit
             independently tested to keep a dialysis machine running for a

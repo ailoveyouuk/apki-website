@@ -125,7 +125,7 @@ export default function FeatureDiagram() {
       <div className="mx-auto w-full max-w-md">
         <div className="pixel-frame relative aspect-square overflow-hidden bg-[#f5f6f2]">
           {/* All four angles are mounted from the start (so nothing has to
-              load/decode mid-cycle) and simply cross-dissolve via opacity —
+              load/decode mid-cycle) and simply cross-dissolve via opacity;
               a plain simultaneous 0.5s fade out / 0.5s fade in, no motion. */}
           {FRAMES.map((f, i) => (
             <div

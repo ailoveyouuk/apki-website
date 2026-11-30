@@ -15,7 +15,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const TITLE = "APKI — Ruggedised Portable Power for Humanitarian & Field Deployment";
+const TITLE = "APKI: Ruggedised Portable Power for Humanitarian & Field Deployment";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "APKI — Ruggedised Portable Power Stations",
+        alt: "APKI: Ruggedised Portable Power Stations",
       },
     ],
   },

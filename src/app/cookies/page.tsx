@@ -21,12 +21,12 @@ export default function CookiesPage() {
           </p>
           <ul>
             <li>
-              <strong>Analytics (Google Analytics 4)</strong> — records page
+              <strong>Analytics (Google Analytics 4)</strong>: records page
               views and how visitors move through the site, in aggregate, so we
               can improve it. Set only with your consent.
             </li>
             <li>
-              <strong>Advertising &amp; personalisation (Google)</strong> — lets
+              <strong>Advertising &amp; personalisation (Google)</strong>: lets
               Google provide audience and demographic insights and show relevant
               adverts for our products. Set only with your consent.
             </li>
@@ -43,7 +43,7 @@ export default function CookiesPage() {
           <p>
             This website does not currently use analytics, advertising, or
             tracking cookies. Any cookies that are set are strictly necessary for
-            the site to function correctly — for example, to maintain basic
+            the site to function correctly; for example, to maintain basic
             security when submitting the contact form.
           </p>
           <p>
@@ -64,19 +64,19 @@ export default function CookiesPage() {
       </p>
       <ul>
         <li>
-          <strong>Strictly necessary</strong> — required for the site to
+          <strong>Strictly necessary</strong>: required for the site to
           function; cannot be switched off.
         </li>
         <li>
-          <strong>Performance / analytics</strong> — help us understand how
+          <strong>Performance / analytics</strong>: help us understand how
           the site is used, in aggregate.{ANALYTICS_ENABLED ? " Only with your consent." : " Not currently used on this site."}
         </li>
         <li>
-          <strong>Functional</strong> — remember choices you make to provide
+          <strong>Functional</strong>: remember choices you make to provide
           a more personalised experience. Not used on this site.
         </li>
         <li>
-          <strong>Targeting / advertising</strong> — used to deliver
+          <strong>Targeting / advertising</strong>: used to deliver
           relevant advertising.{ANALYTICS_ENABLED ? " Only with your consent." : " Not used on this site."}
         </li>
       </ul>

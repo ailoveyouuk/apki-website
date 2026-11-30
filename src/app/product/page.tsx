@@ -44,11 +44,11 @@ const keyFacts: {
   label: string;
   bitmap: string[];
 }[] = [
-  { to: 2220, decimals: 0, prefix: "", suffix: "Wh", label: "Battery capacity — 600,000mAh", bitmap: BATTERY },
+  { to: 2220, decimals: 0, prefix: "", suffix: "Wh", label: "Battery capacity: 600,000mAh", bitmap: BATTERY },
   { to: 2000, decimals: 0, prefix: "", suffix: "W", label: "Continuous rated power output", bitmap: BOLT },
   { to: 18.9, decimals: 1, prefix: "", suffix: "kg", label: "Single-person portable weight", bitmap: WEIGHT },
   { to: 10, decimals: 0, prefix: "≤", suffix: "hrs", label: "Full recharge, empty to 100%", bitmap: CLOCK },
-  { to: 4, decimals: 0, prefix: "", suffix: "", label: "Accepted charge sources — grid, solar, vehicle, generator, any country's rating", bitmap: PLUG },
+  { to: 4, decimals: 0, prefix: "", suffix: "", label: "Accepted charge sources: grid, solar, vehicle, generator, any country's rating", bitmap: PLUG },
   { to: 2, decimals: 0, prefix: "", suffix: "-yr", label: "Comprehensive manufacturer's warranty", bitmap: SHIELD },
 ];
 
@@ -115,7 +115,7 @@ const productDocs = [
 
 const monitoring = [
   { label: "Asset location tracking", sub: "Know where every unit is, in real time.", bitmap: PIN },
-  { label: "Live status & fault codes", sub: "Battery level, power draw and fault codes, updated in real time — so you know when a fresh unit is needed without a site visit.", bitmap: WIFI },
+  { label: "Live status & fault codes", sub: "Battery level, power draw and fault codes, updated in real time; so you know when a fresh unit is needed without a site visit.", bitmap: WIFI },
   { label: "G-force impact detection", sub: "Flags mishandling or drops automatically.", bitmap: IMPACT },
   { label: "Unlimited accounts", sub: "Full reporting, no per-seat limits.", bitmap: USERS },
 ];
@@ -131,11 +131,11 @@ const useCases = [
   },
   {
     title: "Emergency Services",
-    text: "Ambulance stations and triage points run the same oxygen, monitoring, and infusion equipment — proven medical-grade reliability, on demand.",
+    text: "Ambulance stations and triage points run the same oxygen, monitoring, and infusion equipment; proven medical-grade reliability, on demand.",
   },
   {
     title: "Humanitarian Aid & NGOs",
-    text: "Field clinics and displacement camps depend on cold-chain vaccine storage, dialysis, and respiratory support — the same equipment category APKI is proven on, plus power for comms and water purification.",
+    text: "Field clinics and displacement camps depend on cold-chain vaccine storage, dialysis, and respiratory support; the same equipment category APKI is proven on, plus power for comms and water purification.",
   },
   {
     title: "Defence & Field Operations",
@@ -162,7 +162,7 @@ export default function ProductPage() {
             <p className="mt-6 max-w-md text-apki-charcoal/75">
               A high-capacity, zero-emission power station independently
               tested at Queens Medical Centre, Nottingham, to keep dialysis
-              machines, hospital beds, and respiratory equipment running —
+              machines, hospital beds, and respiratory equipment running;
               then built to deploy anywhere.
             </p>
             <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
@@ -266,7 +266,7 @@ export default function ProductPage() {
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-apki-charcoal/75">
               Standard humanitarian, defence, and emergency services liveries
-              are available off the shelf — or we&apos;ll finish the unit in
+              are available off the shelf; or we&apos;ll finish the unit in
               your organisation&apos;s own colours, markings, and branding.
             </p>
           </Reveal>
@@ -462,7 +462,7 @@ export default function ProductPage() {
             </h2>
             <p className="mt-4 max-w-lg text-white/70">
               Every unit is tracked, monitored, and managed remotely from the
-              UK — no physical access required, wherever it&apos;s deployed.
+              UK; no physical access required, wherever it&apos;s deployed.
             </p>
           </Reveal>
 

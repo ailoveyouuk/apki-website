@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Is it safe to use with medical equipment?",
-    a: "Yes. It has been third-party tested at Queens Medical Centre, Nottingham, on the real medical equipment it's built to power — dialysis machines, powered hospital beds, specialist mattresses, medicine fridges, oxygen concentrators, CPAP/BiPAP machines, nebulisers, and suction machines.",
+    a: "Yes. It has been third-party tested at Queens Medical Centre, Nottingham, on the real medical equipment it's built to power; dialysis machines, powered hospital beds, specialist mattresses, medicine fridges, oxygen concentrators, CPAP/BiPAP machines, nebulisers, and suction machines.",
   },
   {
     q: "What is the APKI 2200Li?",
-    a: "A ruggedised, zero-emission Portable Power Station — 2220Wh of lithium battery capacity outputting pure sine wave AC, USB, and 12V DC, designed to be carried and deployed by one person.",
+    a: "A ruggedised, zero-emission Portable Power Station; 2220Wh of lithium battery capacity outputting pure sine wave AC, USB, and 12V DC, designed to be carried and deployed by one person.",
   },
   {
     q: "Who is APKI built for?",
@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "How is it charged?",
-    a: "From any accepted source: grid/mains AC, an 18–30V solar PV array, a 12/24V vehicle supply, or a petrol/diesel generator's AC output — whichever is available.",
+    a: "From any accepted source: grid/mains AC, an 18–30V solar PV array, a 12/24V vehicle supply, or a petrol/diesel generator's AC output; whichever is available.",
   },
   {
     q: "What certifications does it hold?",
@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: "Are you listed on procurement platforms?",
-    a: "Yes — APKI is registered on Achilles, SAP Ariba, GoSupply, and JAGGAER.",
+    a: "Yes, APKI is registered on Achilles, SAP Ariba, GoSupply, and JAGGAER.",
   },
   {
     q: "Do you supply internationally?",
