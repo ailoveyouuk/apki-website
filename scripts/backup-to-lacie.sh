@@ -12,8 +12,8 @@ rsync -a --delete --exclude node_modules --exclude .next --exclude .git "$SRC/" 
 git -C "$SRC" bundle create "$B/history/apki-website-latest.bundle" --all >/dev/null
 cp "$B/history/apki-website-latest.bundle" "$B/history/apki-website-$STAMP.bundle"
 # 3. Brand and site assets, and the built static output if present
-rsync -a "$SRC/public/" "$B/assets/public/"
-[ -d "$SRC/out" ] && rsync -a --delete "$SRC/out/" "$B/website/" || true
+rsync -a "$SRC/apps/corporate/public/" "$B/assets/public/"
+[ -d "$SRC/apps/corporate/out" ] && rsync -a --delete "$SRC/apps/corporate/out/" "$B/website/" || true
 # 4. Log entry
 { echo "$STAMP $(git -C "$SRC" log --oneline -1)"; } >> "$B/logs/backup-log.txt"
 git -C "$SRC" log --oneline -20 > "$B/logs/git-log-latest.txt"

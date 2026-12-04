@@ -1,0 +1,7 @@
+# Monorepo: this Netlify site builds the corporate app.
+# The consumer app (apps/consumer) is a second Netlify site that sets
+# its own base directory (see apps/consumer/netlify.toml).
+[build]
+  base = "apps/corporate"
+  command = "npm run build"
+  publish = ".next"
