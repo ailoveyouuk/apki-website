@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import SearchBox from "@/components/SearchBox";
+import { SHOP_URL } from "@/lib/site";
 
 const SHOP_ENABLED = process.env.NEXT_PUBLIC_SHOP_ENABLED === "true";
 
@@ -52,6 +53,14 @@ export default function Header() {
             </Link>
           ))}
           <SearchBox />
+          {SHOP_URL && (
+            <a
+              href={SHOP_URL}
+              className="hidden text-sm font-semibold text-apki-green underline-offset-4 hover:underline xl:inline"
+            >
+              Shopping for yourself?
+            </a>
+          )}
           <Link
             href="/contact"
             className="hidden rounded-sm bg-apki-green px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-apki-navy lg:inline-block"
@@ -84,6 +93,11 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          {SHOP_URL && (
+            <a href={SHOP_URL} className="py-2 text-sm font-semibold text-apki-green">
+              Shopping for yourself?
+            </a>
+          )}
           <Link
             href="/contact"
             className="mt-2 inline-block rounded-sm bg-apki-green px-5 py-2.5 text-center text-sm font-semibold uppercase tracking-wide text-white"

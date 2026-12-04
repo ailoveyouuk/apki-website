@@ -1,0 +1,6 @@
+# Consumer site (shop.apkindustries.com). Create a second Netlify site from this
+# repository; its base directory is set here so no dashboard setting is needed.
+[build]
+  base = "apps/consumer"
+  command = "npm run build"
+  publish = ".next"

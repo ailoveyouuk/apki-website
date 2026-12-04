@@ -1,3 +1,4 @@
+import { SHOP_URL } from "@/lib/site";
 import Link from "next/link";
 import CountUp from "@/components/CountUp";
 import FeatureDiagram from "@/components/FeatureDiagram";
@@ -82,6 +83,43 @@ export default function Home() {
           <FeatureDiagram />
         </div>
       </section>
+
+      {/* Two-way choice: organisations stay here; home, vehicle and outdoor
+          buyers go to the consumer shop. Hidden until the shop site is live. */}
+      {SHOP_URL && (
+        <section aria-label="Choose your route" className="bg-white py-16 lg:py-20">
+          <div className="mx-auto grid max-w-5xl gap-6 px-6 md:grid-cols-2">
+            <Link
+              href="/product"
+              className="group block rounded-sm border-2 border-apki-navy p-8 transition-colors hover:bg-apki-navy"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-apki-green group-hover:text-apki-yellow">
+                For organisations
+              </p>
+              <h2 className="mt-3 font-heading text-2xl font-bold text-apki-navy group-hover:text-white">
+                Healthcare, aid, defence, emergency services and utilities
+              </h2>
+              <p className="mt-3 text-sm text-apki-charcoal/75 group-hover:text-white/80">
+                Fleet and deployment supply, certification, liveries and procurement support.
+              </p>
+            </Link>
+            <a
+              href={SHOP_URL}
+              className="group block rounded-sm border-2 border-apki-green p-8 transition-colors hover:bg-apki-green"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-apki-green group-hover:text-white">
+                For home, vehicle and outdoor
+              </p>
+              <h2 className="mt-3 font-heading text-2xl font-bold text-apki-navy group-hover:text-white">
+                Buy the APKI 2200Li online
+              </h2>
+              <p className="mt-3 text-sm text-apki-charcoal/75 group-hover:text-white/80">
+                Free UK delivery, 30-day returns and a 2-year warranty.
+              </p>
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* Proof — the show-stopper claim, right up top: real medical equipment,
           real hospital, real credentials. Everything else on the site supports this. */}
