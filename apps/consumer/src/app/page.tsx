@@ -165,7 +165,7 @@ export default function HomePage() {
       />
 
       {/* Hero and buy box */}
-      <section id="buy" className="surface scroll-mt-14 pb-10 pt-16 text-center lg:pt-24">
+      <section id="buy" className="hero-wash scroll-mt-14 pb-10 pt-16 text-center lg:pt-24">
         <div className="mx-auto max-w-4xl px-6">
           <Reveal>
             <p className="eyebrow">APKI 2200Li</p>
@@ -291,7 +291,7 @@ export default function HomePage() {
           <div className="panel px-8 py-14 lg:px-16 lg:py-20">
             <Reveal>
               <h2 className="headline !text-white">How long will it last?</h2>
-              <p className="mt-4 max-w-2xl text-lg text-white/75">
+              <p className="mt-4 max-w-2xl text-lg text-white/92">
                 With 2,220Wh of storage, runtime depends on what you plug in.
                 These examples are approximate and assume a full battery; real
                 running time varies with temperature, battery condition and how
@@ -302,13 +302,13 @@ export default function HomePage() {
               {runtimes.map((r, i) => (
                 <Reveal key={r.load} delay={i * 80}>
                   <div className="h-full bg-[#01233f] p-8">
-                    <div className="text-sm text-white/70">
-                      {r.load} <span className="text-white/50">({r.watts})</span>
+                    <div className="text-sm text-white/90">
+                      {r.load} <span className="text-white/85">({r.watts})</span>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2 text-5xl font-semibold tracking-tight text-white">
-                      <span className="text-xl font-medium text-white/70">about</span>
+                      <span className="text-xl font-medium text-white/90">about</span>
                       {r.time}
-                      <span className="text-xl font-medium text-white/70">{r.unit}</span>
+                      <span className="text-xl font-medium text-white/90">{r.unit}</span>
                     </div>
                   </div>
                 </Reveal>
@@ -399,6 +399,17 @@ export default function HomePage() {
             Still unsure?{" "}
             <Link href="/contact" className="link-arrow">Ask us a question</Link>
           </p>
+        </div>
+      </section>
+
+      {/* Closing band, in the corporate site's brand green */}
+      <section className="band-green py-20 text-center lg:py-28">
+        <div className="mx-auto max-w-3xl px-6">
+          <h2 className="headline text-white">Power that keeps going.</h2>
+          <p className="lede mx-auto mt-4 max-w-xl text-white/85">
+            Made in Lincoln, supplied to UK electricity network operators, and now available for your home.
+          </p>
+          <Link href="/#buy" className="btn btn-on-panel mt-8">Back to the APKI 2200Li</Link>
         </div>
       </section>
     </>

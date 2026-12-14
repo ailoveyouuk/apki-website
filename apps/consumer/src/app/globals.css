@@ -32,7 +32,7 @@
   --line: rgb(1 35 63 / 0.12);
   --accent: #28730a;
   --on-panel: #ffffff;
-  --panel: #01233f;
+  --panel: #28730a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -44,7 +44,7 @@
     --card: #14232f;
     --line: rgb(255 255 255 / 0.12);
     --accent: #7bcf55;
-    --panel: #0e2236;
+    --panel: #1f5c08;
   }
 }
 
@@ -360,15 +360,13 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 
 /* Product photography has white backgrounds. In light mode it melts into the
    page; in dark mode it sits in a soft white tile instead. */
-.shot img {
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 70%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 70%, transparent 100%);
+.shot {
+  background: #fff;
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -30px rgb(1 35 63 / 0.35);
 }
-@media (prefers-color-scheme: dark) {
-  .shot { background: #fff; border-radius: 36px; }
-  .shot img { -webkit-mask-image: none; mask-image: none; }
-}
+.shot img { mix-blend-mode: normal; }
 
 .scroll-row {
   display: flex;
@@ -387,3 +385,14 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   font-weight: 650;
   color: var(--ink);
 }
+
+/* Brand recognition: the corporate site's green and sage wash, kept soft. */
+.hero-wash { background: linear-gradient(180deg, #e4eed9 0%, #f1f5ec 45%, var(--surface) 100%); }
+.band-green { background: #28730a; color: #fff; }
+.band-green .headline { color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .hero-wash { background: linear-gradient(180deg, #14301a 0%, #0f1f19 50%, var(--surface) 100%); }
+  .band-green { background: #1f5c08; }
+}
+.stat-number { color: var(--accent); }
+.band-green .lede { color: rgb(255 255 255 / 0.92); }
