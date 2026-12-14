@@ -121,27 +121,27 @@ export default function Analytics() {
         <div className="mt-4 flex flex-wrap gap-3">
           <button
             onClick={() => choose({ analytics: true, ads: true })}
-            className="rounded-sm bg-apki-green px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-apki-navy"
+            className="rounded-full bg-apki-green px-5 py-2.5 text-sm font-semibold text-white hover:bg-apki-navy"
           >
             Accept all
           </button>
           <button
             onClick={() => choose({ analytics: false, ads: false })}
-            className="rounded-sm bg-apki-green px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-apki-navy"
+            className="rounded-full bg-apki-green px-5 py-2.5 text-sm font-semibold text-white hover:bg-apki-navy"
           >
             Reject all
           </button>
           {customising ? (
             <button
               onClick={() => choose(draft)}
-              className="rounded-sm border border-apki-navy px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-apki-navy hover:bg-apki-navy hover:text-white"
+              className="rounded-full border border-apki-navy px-5 py-2.5 text-sm font-semibold text-apki-navy hover:bg-apki-navy hover:text-white"
             >
               Save choices
             </button>
           ) : (
             <button
               onClick={() => setCustomising(true)}
-              className="rounded-sm border border-apki-navy px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-apki-navy hover:bg-apki-navy hover:text-white"
+              className="rounded-full border border-apki-navy px-5 py-2.5 text-sm font-semibold text-apki-navy hover:bg-apki-navy hover:text-white"
             >
               Customise
             </button>

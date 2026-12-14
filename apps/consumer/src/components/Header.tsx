@@ -14,49 +14,55 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export default function Header() {
+export default function Header({ shopLive }: { shopLive: boolean }) {
   const [open, setOpen] = useState(false);
+  const cta = shopLive ? "Buy" : "Register interest";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+    <header className="glass-bar sticky top-0 z-50">
+      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-6">
         <Link href="/" aria-label="APKI 2200Li home" className="flex items-center">
-          <Image src="/brand/apki-wordmark.png" alt="APKI" width={1200} height={226} priority className="h-7 w-auto dark:hidden" />
-          <Image src="/brand/apki-wordmark-reversed.png" alt="APKI" width={1200} height={226} priority className="hidden h-7 w-auto dark:block" />
+          <Image src="/brand/apki-wordmark.png" alt="APKI" width={1200} height={226} priority className="h-6 w-auto dark:hidden" />
+          <Image src="/brand/apki-wordmark-reversed.png" alt="APKI" width={1200} height={226} priority className="hidden h-6 w-auto dark:block" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-4 md:flex lg:gap-8">
+        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-semibold uppercase tracking-wide text-apki-charcoal transition-colors hover:text-apki-green">
+            <Link key={link.href} href={link.href} className="text-[0.8125rem] text-body muted transition-colors hover:text-[var(--ink)]">
               {link.label}
             </Link>
           ))}
           <SearchBox />
-          <Link href="/#buy" className="hidden rounded-sm bg-apki-green px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-apki-navy lg:inline-block">
-            Buy now
+          <Link href="/#buy" className="btn btn-primary btn-small">
+            {cta}
           </Link>
         </nav>
 
-        <button className="md:hidden" aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-          <span className="block h-0.5 w-6 bg-apki-navy" />
-          <span className="mt-1.5 block h-0.5 w-6 bg-apki-navy" />
-          <span className="mt-1.5 block h-0.5 w-6 bg-apki-navy" />
+        <button className="-mr-2 p-2 md:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+          <span className={`block h-0.5 w-5 bg-[var(--ink)] transition-transform ${open ? "translate-y-[5px] rotate-45" : ""}`} />
+          <span className={`mt-[7px] block h-0.5 w-5 bg-[var(--ink)] transition-transform ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
         </button>
       </div>
 
       {open && (
-        <div className="flex flex-col gap-1 border-t border-black/5 bg-white px-6 py-4 md:hidden">
+        <div className="surface border-t hairline px-6 pb-8 pt-4 md:hidden">
           <SearchBox variant="inline" onNavigate={() => setOpen(false)} />
-          {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="py-2 text-sm font-semibold uppercase tracking-wide text-apki-charcoal" onClick={() => setOpen(false)}>
-              {link.label}
-            </Link>
-          ))}
-          <a href={CORPORATE_URL} className="py-2 text-sm font-semibold uppercase tracking-wide text-apki-charcoal">
-            For organisations
-          </a>
-          <Link href="/#buy" className="mt-2 inline-block rounded-sm bg-apki-green px-5 py-2.5 text-center text-sm font-semibold uppercase tracking-wide text-white" onClick={() => setOpen(false)}>
-            Buy now
+          <ul className="mt-4">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href} className="border-b hairline">
+                <Link href={link.href} className="block py-3.5 text-xl font-semibold ink" onClick={() => setOpen(false)}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li className="border-b hairline">
+              <a href={CORPORATE_URL} className="block py-3.5 text-xl font-semibold ink">
+                For organisations
+              </a>
+            </li>
+          </ul>
+          <Link href="/#buy" className="btn btn-primary mt-6 w-full" onClick={() => setOpen(false)}>
+            {cta}
           </Link>
         </div>
       )}

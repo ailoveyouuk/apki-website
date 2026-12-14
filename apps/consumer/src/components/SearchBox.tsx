@@ -85,13 +85,13 @@ export default function SearchBox({
         onFocus={() => void loadSearch().catch(() => {})}
         placeholder="Search pages and downloads"
         autoComplete="off"
-        className="w-full rounded-sm border border-black/15 bg-white px-3 py-2 pr-10 text-sm text-apki-charcoal outline-none focus:border-apki-green"
+        className="w-full rounded-xl border border-black/15 bg-white px-3 py-2 pr-10 text-sm text-apki-charcoal outline-none focus:border-apki-green"
       />
       <button type="submit" aria-label="Search" className="absolute right-2 top-1/2 -translate-y-1/2 text-apki-charcoal hover:text-apki-green">
         <SearchIcon className="h-4 w-4" />
       </button>
       {q.trim() && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-sm border border-black/10 bg-white shadow-lg">
+        <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-xl border border-black/10 bg-white shadow-lg">
           {hits.length === 0 ? (
             <p className="px-3 py-3 text-sm text-apki-charcoal/75">No quick matches. Press Enter to search everything.</p>
           ) : (
@@ -105,7 +105,7 @@ export default function SearchBox({
                     className="flex items-baseline justify-between gap-3 px-3 py-2 text-sm hover:bg-apki-green/10"
                   >
                     <span className="font-semibold text-apki-navy">{h.title}</span>
-                    <span className="shrink-0 text-xs uppercase tracking-wide text-apki-charcoal/75">{h.type}</span>
+                    <span className="shrink-0 text-xs text-apki-charcoal/75">{h.type}</span>
                   </a>
                 </li>
               ))}

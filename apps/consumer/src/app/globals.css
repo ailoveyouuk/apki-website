@@ -14,7 +14,38 @@
   --color-apki-charcoal: var(--apki-charcoal);
   --color-apki-navy: var(--apki-navy);
   --color-paper: var(--paper);
-  --font-heading: "Oswald", Arial, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Consumer design language. Same brand DNA as the corporate site (navy, green,
+   the APKI wordmark, the pixel motif) but calmer: system type, generous space,
+   soft shapes, one action colour. Colour roles are variables so light and
+   dark mode both come from one place. */
+:root {
+  --ink: #01233f;
+  --text: rgb(58 58 58 / 0.9);
+  --muted: rgb(58 58 58 / 0.78);
+  --surface: #ffffff;
+  --surface-alt: #f5f3ee;
+  --card: #ffffff;
+  --line: rgb(1 35 63 / 0.12);
+  --accent: #28730a;
+  --on-panel: #ffffff;
+  --panel: #01233f;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8eef4;
+    --text: rgb(230 236 242 / 0.78);
+    --muted: rgb(230 236 242 / 0.62);
+    --surface: #0b141c;
+    --surface-alt: #101c27;
+    --card: #14232f;
+    --line: rgb(255 255 255 / 0.12);
+    --accent: #7bcf55;
+    --panel: #0e2236;
+  }
 }
 
 
@@ -71,13 +102,16 @@ html {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--surface);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6, .font-heading {
-  font-family: "Oswald", Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 @keyframes flow-dash {
@@ -153,10 +187,9 @@ h1, h2, h3, h4, h5, h6, .font-heading {
    h2/p/ul markup instead of repeating utility classes throughout. */
 .legal-prose h2 {
   margin-top: 2.5rem;
-  font-family: "Oswald", Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  font-size: 1.15rem;
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+  font-size: 1.35rem;
   font-weight: 600;
   color: var(--apki-navy);
 }
@@ -213,16 +246,7 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 /* Stepped / chamfered corners on imagery — a quiet nod to pixel-art without
    pixelating the photography itself. */
 .pixel-frame {
-  clip-path: polygon(
-    16px 0,
-    calc(100% - 16px) 0,
-    100% 16px,
-    100% calc(100% - 16px),
-    calc(100% - 16px) 100%,
-    16px 100%,
-    0 calc(100% - 16px),
-    0 16px
-  );
+  border-radius: 28px;
 }
 
 /* Dashed, square-capped connector lines used by the feature diagram — reads as a
@@ -250,4 +274,116 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   transform-box: fill-box;
   transform-origin: center;
   animation: map-pulse 2.6s ease-in-out infinite;
+}
+
+
+/* ---------- Consumer components ---------- */
+.surface { background: var(--surface); }
+.surface-alt { background: var(--surface-alt); }
+.ink { color: var(--ink); }
+.text-body { color: var(--text); }
+.muted { color: var(--muted); }
+.accent-text { color: var(--accent); }
+.hairline { border-color: var(--line); }
+
+.display, .headline, .lede { text-wrap: balance; }
+.display {
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  color: var(--ink);
+}
+.headline {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  color: var(--ink);
+}
+.lede {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.4;
+  color: var(--text);
+}
+.eyebrow {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.card {
+  background: var(--card);
+  border-radius: 28px;
+  padding: 2rem;
+}
+.card-alt {
+  background: var(--surface-alt);
+  border-radius: 28px;
+  padding: 2rem;
+}
+.panel {
+  background: var(--panel);
+  color: #fff;
+  border-radius: 36px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.85rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.btn-primary { background: #28730a; color: #fff; }
+.btn-primary:hover { background: #1f5c08; }
+.btn-secondary { border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); color: var(--ink); }
+.btn-secondary:hover { background: var(--surface-alt); }
+.btn-on-panel { border: 1px solid rgb(255 255 255 / 0.4); color: #fff; }
+.btn-on-panel:hover { background: #fff; color: #01233f; }
+.btn-small { padding: 0.5rem 1.1rem; font-size: 0.875rem; }
+
+.link-arrow { color: var(--accent); font-weight: 600; }
+.link-arrow:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.glass-bar {
+  background: color-mix(in srgb, var(--surface) 80%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Product photography has white backgrounds. In light mode it melts into the
+   page; in dark mode it sits in a soft white tile instead. */
+.shot img {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 50%, #000 70%, transparent 100%);
+}
+@media (prefers-color-scheme: dark) {
+  .shot { background: #fff; border-radius: 36px; }
+  .shot img { -webkit-mask-image: none; mask-image: none; }
+}
+
+.scroll-row {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.scroll-row::-webkit-scrollbar { display: none; }
+.scroll-row > * { scroll-snap-align: center; flex: 0 0 min(82%, 34rem); }
+
+.stat-number {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  color: var(--ink);
 }

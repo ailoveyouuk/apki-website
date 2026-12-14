@@ -15,7 +15,7 @@ export default function BuyForm({
   return (
     <form
       action={buyNow}
-      className="mt-6 flex flex-wrap items-center gap-4"
+      className="mt-6 flex flex-wrap items-center justify-center gap-4"
       onSubmit={(e) => {
         const qty = Number(new FormData(e.currentTarget).get("quantity") ?? 1) || 1;
         trackEvent("begin_checkout", {
@@ -25,12 +25,12 @@ export default function BuyForm({
         });
       }}
     >
-      <label className="text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
+      <label className="text-sm muted">
         Quantity
         <select
           name="quantity"
           defaultValue="1"
-          className="ml-3 rounded-sm border border-black/20 bg-white px-3 py-2 text-sm"
+          className="ml-3 rounded-full border hairline surface px-4 py-2.5 text-sm ink"
         >
           {[1, 2, 3, 4, 5].map((n) => (
             <option key={n} value={n}>
@@ -41,7 +41,7 @@ export default function BuyForm({
       </label>
       <button
         type="submit"
-        className="rounded-sm bg-apki-green px-8 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-apki-navy"
+        className="btn btn-primary px-8 py-3.5 text-lg"
       >
         Buy now
       </button>

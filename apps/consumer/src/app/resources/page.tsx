@@ -18,7 +18,7 @@ export default function ResourcesPage() {
         <PixelField />
         <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-apki-green">
+            <p className="text-sm font-semibold text-apki-green">
               Documentation
             </p>
             <h1 className="mt-4 font-heading text-4xl font-bold text-apki-navy sm:text-5xl">
@@ -72,7 +72,7 @@ export default function ResourcesPage() {
                           {r.description}
                         </span>
                       </span>
-                      <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-apki-green">
+                      <span className="shrink-0 text-xs font-semibold text-apki-green">
                         PDF · {r.pages} {r.pages === 1 ? "page" : "pages"} ·{" "}
                         {formatSize(r.sizeKb)} ↓
                       </span>
@@ -91,7 +91,7 @@ export default function ResourcesPage() {
           </h2>
           <Link
             href="/contact?enquiry=data-sheets"
-            className="rounded-sm bg-white px-8 py-4 text-sm font-semibold uppercase tracking-wide text-apki-green transition-colors hover:bg-apki-navy hover:text-white"
+            className="rounded-full bg-white px-8 py-4 text-sm font-semibold text-apki-green transition-colors hover:bg-apki-navy hover:text-white"
           >
             Request documentation
           </Link>

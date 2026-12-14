@@ -29,7 +29,7 @@ export default function FaqPage() {
       />
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-3xl px-6 lg:px-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-apki-green">Help</p>
+          <p className="text-sm font-semibold text-apki-green">Help</p>
           <h1 className="mt-4 font-heading text-4xl font-bold text-apki-navy sm:text-5xl">
             Frequently asked questions
           </h1>

@@ -41,7 +41,7 @@ export default function ContactForm() {
 
   if (opened) {
     return (
-      <div className="rounded-sm border border-apki-green/30 bg-apki-green/5 p-8 text-center">
+      <div className="rounded-3xl border border-apki-green/30 bg-apki-green/5 p-8 text-center">
         <h3 className="font-heading text-xl font-bold text-apki-green">
           Your email app should now be open.
         </h3>
@@ -103,7 +103,7 @@ export default function ContactForm() {
         <Field label="Phone" name="phone" type="tel" />
       </div>
       <div>
-        <label htmlFor="field-interest" className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-apki-charcoal/75">
+        <label htmlFor="field-interest" className="mb-1.5 block text-sm font-semibold text-apki-charcoal/75">
           Topic
         </label>
         <select
@@ -111,7 +111,7 @@ export default function ContactForm() {
           name="interest"
           value={interest}
           onChange={(e) => setInterest(e.target.value)}
-          className="w-full rounded-sm border border-black/15 bg-white px-4 py-3 text-apki-navy focus:border-apki-green focus:outline-none"
+          className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-apki-navy focus:border-apki-green focus:outline-none"
         >
           {INTERESTS.map((option) => (
             <option key={option}>{option}</option>
@@ -119,7 +119,7 @@ export default function ContactForm() {
         </select>
       </div>
       <div>
-        <label htmlFor="field-message" className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-apki-charcoal/75">
+        <label htmlFor="field-message" className="mb-1.5 block text-sm font-semibold text-apki-charcoal/75">
           Message
         </label>
         <textarea
@@ -129,14 +129,14 @@ export default function ContactForm() {
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full rounded-sm border border-black/15 bg-white px-4 py-3 text-apki-navy focus:border-apki-green focus:outline-none"
+          className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-apki-navy focus:border-apki-green focus:outline-none"
           placeholder="How can we help?"
         />
       </div>
 
       <button
         type="submit"
-        className="rounded-sm bg-apki-green px-8 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-apki-navy"
+        className="rounded-full bg-apki-green px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-apki-navy"
       >
         Send Message
       </button>
@@ -157,7 +157,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={`field-${name}`} className="mb-1.5 block text-sm font-semibold uppercase tracking-wide text-apki-charcoal/75">
+      <label htmlFor={`field-${name}`} className="mb-1.5 block text-sm font-semibold text-apki-charcoal/75">
         {label}
       </label>
       <input
@@ -165,7 +165,7 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className="w-full rounded-sm border border-black/15 bg-white px-4 py-3 text-apki-navy focus:border-apki-green focus:outline-none"
+        className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-apki-navy focus:border-apki-green focus:outline-none"
       />
     </div>
   );

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import BuyBox from "@/components/BuyBox";
+import PixelIcon, { CAR, PLUG, SUN } from "@/components/PixelIcon";
 import PixelUnionJack from "@/components/PixelUnionJack";
 import Reveal from "@/components/Reveal";
 import TrackEvent from "@/components/TrackEvent";
@@ -21,16 +22,22 @@ export function generateMetadata(): Metadata {
 }
 
 const trust = [
-  { title: "Free UK delivery", text: "Included in the price." },
-  { title: "30-day returns", text: "We pay for collection." },
-  { title: "2-year warranty", text: "Comprehensive cover." },
-  { title: "Made in the UK", text: "Lincoln, England." },
+  { big: "Free", text: "UK delivery, included in the price" },
+  { big: "30 days", text: "to return it, and we pay for collection" },
+  { big: "2 years", text: "of warranty cover" },
+  { big: "Made in", text: "Lincoln, England" },
+];
+
+const stats = [
+  { value: "2,220", unit: "Wh", text: "of stored energy" },
+  { value: "2,000", unit: "W", text: "of pure sine wave power" },
+  { value: "18.9", unit: "kg", text: "in a single, carryable unit" },
 ];
 
 const uses = [
   {
     title: "When the power goes out",
-    text: "Keep the fridge, router, lights and phones going through a power cut, with no fuel, no fumes and no noise. Safe to use indoors.",
+    text: "Keep the fridge, router, lights and phones going through a power cut. No fuel, no fumes and no noise, so it is safe to use indoors.",
   },
   {
     title: "Working from anywhere",
@@ -47,16 +54,16 @@ const uses = [
 ];
 
 const runtimes = [
-  { load: "Wi-Fi router (10W)", time: "about 200 hours" },
-  { load: "Laptop and monitor (80W)", time: "about 25 hours" },
-  { load: "Fridge-freezer (average 100W)", time: "about 20 hours" },
-  { load: "Electric kettle (2,000W)", time: "about 1 hour of boiling" },
+  { load: "Wi-Fi router", watts: "10W", time: "200", unit: "hours" },
+  { load: "Laptop and monitor", watts: "80W", time: "25", unit: "hours" },
+  { load: "Fridge-freezer", watts: "100W average", time: "20", unit: "hours" },
+  { load: "Electric kettle", watts: "2,000W", time: "1", unit: "hour of boiling" },
 ];
 
 const charging = [
-  { title: "Mains", text: "Plug into a normal socket. 30% to 70% in about 3 hours, and a full charge in up to 10 hours." },
-  { title: "Vehicle", text: "Charge from a 12V or 24V vehicle socket while you drive." },
-  { title: "Solar", text: "Connect solar panels (18 to 30V, up to 200W; panels not supplied) to top up off-grid." },
+  { title: "Mains", bitmap: PLUG, text: "Plug into a normal socket. 30% to 70% in about 3 hours, and a full charge in up to 10 hours." },
+  { title: "Vehicle", bitmap: CAR, text: "Charge from a 12V or 24V vehicle socket while you drive." },
+  { title: "Solar", bitmap: SUN, text: "Connect solar panels (18 to 30V, up to 200W; panels not supplied) to top up off the grid." },
 ];
 
 const shopSpecLabels = [
@@ -158,92 +165,120 @@ export default function HomePage() {
       />
 
       {/* Hero and buy box */}
-      <section id="buy" className="bg-paper py-14 lg:py-20">
-        <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 lg:grid-cols-2 lg:px-10">
+      <section id="buy" className="surface scroll-mt-14 pb-10 pt-16 text-center lg:pt-24">
+        <div className="mx-auto max-w-4xl px-6">
           <Reveal>
-            <div className="pixel-frame overflow-hidden bg-white">
+            <p className="eyebrow">APKI 2200Li</p>
+            <h1 className="display mt-4">Power that keeps going.</h1>
+            <p className="lede mx-auto mt-6 max-w-2xl">
+              A silent, fume-free power station for power cuts, home working and
+              life away from a socket. The same design supplied to UK
+              electricity network operators, now for your home.
+            </p>
+          </Reveal>
+          <Reveal delay={120}>
+            <BuyBox />
+            <p className="mt-5 flex items-center justify-center gap-2 text-xs muted">
+              <PixelUnionJack className="h-3.5 w-7 shrink-0" />
+              Designed and manufactured in the UK
+            </p>
+          </Reveal>
+        </div>
+
+        <Reveal delay={200}>
+          <div className="mx-auto mt-12 max-w-4xl px-6">
+            <div className="shot overflow-hidden">
               <Image
                 src={PRODUCT.images[0]}
                 alt="APKI 2200Li portable power station, front three-quarter view"
                 width={1200}
                 height={1200}
-                className="h-full w-full object-cover"
+                className="mx-auto h-auto w-full max-w-2xl"
                 priority
               />
             </div>
-            <div className="mt-4 grid grid-cols-3 gap-4">
-              {PRODUCT.images.slice(1).map((src, i) => (
-                <div key={src} className="pixel-frame overflow-hidden bg-white">
-                  <Image
-                    src={src}
-                    alt={["APKI 2200Li portable power station, front", "APKI 2200Li portable power station, side angle", "APKI 2200Li portable power station, rear connections"][i] ?? "APKI 2200Li portable power station"}
-                    width={400}
-                    height={400}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </Reveal>
+          </div>
+          <div
+            role="region"
+            aria-label="More views of the APKI 2200Li"
+            tabIndex={0}
+            className="scroll-row mx-auto mt-6 max-w-6xl px-6"
+          >
+            {PRODUCT.images.slice(1).map((src, i) => (
+              <div key={src} className="card-alt shot !p-2">
+                <Image
+                  src={src}
+                  alt={["APKI 2200Li portable power station, front", "APKI 2200Li portable power station, side angle", "APKI 2200Li portable power station, rear connections"][i] ?? "APKI 2200Li portable power station"}
+                  width={800}
+                  height={800}
+                  className="h-auto w-full"
+                />
+              </div>
+            ))}
+          </div>
+        </Reveal>
 
-          <Reveal delay={150}>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-apki-green">
-              Home, vehicle and outdoor power
-            </p>
-            <h1 className="mt-5 font-heading text-5xl font-bold leading-[0.95] text-apki-navy sm:text-6xl">
-              APKI 2200Li.
-              <br />
-              Power that keeps going.
-            </h1>
-            <p className="mt-6 max-w-lg text-lg text-apki-charcoal/75">
-              A silent, fume-free 2,220Wh power station for power cuts, home
-              working, vans and the outdoors. The same design supplied to UK
-              electricity network operators, now available for your home.
-            </p>
-            <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75">
-              <PixelUnionJack className="h-3.5 w-7 shrink-0" />
-              Designed &amp; manufactured in the UK
-            </div>
-
-            <BuyBox />
-
-            <p className="mt-6 text-xs text-apki-charcoal/75">
-              Solar panels not supplied. Buying for an organisation, fleet or
-              deployment?{" "}
-              <a href={`${CORPORATE_URL}/contact`} className="underline">
-                Talk to our organisations team
-              </a>
-              .
-            </p>
-          </Reveal>
-        </div>
+        <p className="mx-auto mt-10 max-w-md px-6 text-xs muted">
+          Solar panels not supplied. Buying for an organisation, fleet or
+          deployment?{" "}
+          <a href={`${CORPORATE_URL}/contact`} className="underline underline-offset-2">
+            Talk to our organisations team
+          </a>
+          .
+        </p>
       </section>
 
-      {/* Trust strip */}
-      <section aria-label="Our promises" className="border-y border-black/10 bg-white">
-        <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-6 lg:grid-cols-4 lg:px-10">
+      {/* Promises */}
+      <section aria-label="Our promises" className="surface-alt mt-10">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-6 py-14 lg:grid-cols-4">
           {trust.map((t) => (
-            <li key={t.title}>
-              <div className="font-heading text-lg font-semibold text-apki-navy">{t.title}</div>
-              <div className="text-sm text-apki-charcoal/75">{t.text}</div>
+            <li key={t.big}>
+              <div className="text-3xl font-semibold tracking-tight ink">{t.big}</div>
+              <div className="mt-1.5 text-sm muted">{t.text}</div>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* What it is for */}
-      <section id="what-it-runs" className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
+      {/* The numbers */}
+      <section className="surface py-24 lg:py-36">
+        <div className="mx-auto max-w-5xl px-6 text-center">
           <Reveal>
-            <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
-              Always ready when you need it
+            <h2 className="headline mx-auto max-w-3xl">
+              Quiet. Clean. Ready when you are.
             </h2>
+            <p className="lede mx-auto mt-6 max-w-2xl">
+              No engine, no exhaust and no maintenance. Plug in, switch on, and
+              carry on with your day.
+            </p>
           </Reveal>
-          <div className="mt-12 grid gap-10 border-t border-black/10 pt-10 md:grid-cols-2">
+          <div className="mt-16 grid gap-12 sm:grid-cols-3">
+            {stats.map((st, i) => (
+              <Reveal key={st.unit} delay={i * 100}>
+                <div className="stat-number">
+                  {st.value}
+                  <span className="text-[0.5em] font-semibold">{st.unit}</span>
+                </div>
+                <div className="mt-3 text-base muted">{st.text}</div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What it is for */}
+      <section id="what-it-runs" className="surface-alt scroll-mt-14 py-24 lg:py-32">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal>
+            <h2 className="headline">Made for real life.</h2>
+          </Reveal>
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
             {uses.map((u, i) => (
-              <Reveal key={u.title} delay={i * 100}>
-                <h3 className="font-heading text-xl font-semibold text-apki-navy">{u.title}</h3>
-                <p className="mt-2 text-apki-charcoal/75">{u.text}</p>
+              <Reveal key={u.title} delay={i * 80}>
+                <div className="card h-full !p-8 lg:!p-10">
+                  <h3 className="text-2xl ink">{u.title}</h3>
+                  <p className="mt-3 text-lg text-body">{u.text}</p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -251,45 +286,52 @@ export default function HomePage() {
       </section>
 
       {/* Runtimes */}
-      <section className="bg-paper py-20 lg:py-24">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:px-10">
-          <Reveal>
-            <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
-              How long will it last?
-            </h2>
-            <p className="mt-4 text-apki-charcoal/75">
-              With 2,220Wh of storage, runtime depends on what you plug in. These
-              examples are approximate and assume a full battery; real running
-              time varies with temperature, battery condition and how hard each
-              appliance works.
-            </p>
-          </Reveal>
-          <Reveal delay={150}>
-            <div className="divide-y divide-black/10 border-y border-black/10">
-              {runtimes.map((r) => (
-                <div key={r.load} className="flex items-baseline justify-between gap-4 py-4">
-                  <span className="text-apki-navy">{r.load}</span>
-                  <span className="font-heading text-lg font-semibold text-apki-green">{r.time}</span>
-                </div>
+      <section className="surface py-24 lg:py-32">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="panel px-8 py-14 lg:px-16 lg:py-20">
+            <Reveal>
+              <h2 className="headline !text-white">How long will it last?</h2>
+              <p className="mt-4 max-w-2xl text-lg text-white/75">
+                With 2,220Wh of storage, runtime depends on what you plug in.
+                These examples are approximate and assume a full battery; real
+                running time varies with temperature, battery condition and how
+                hard each appliance works.
+              </p>
+            </Reveal>
+            <div className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2">
+              {runtimes.map((r, i) => (
+                <Reveal key={r.load} delay={i * 80}>
+                  <div className="h-full bg-[#01233f] p-8">
+                    <div className="text-sm text-white/70">
+                      {r.load} <span className="text-white/50">({r.watts})</span>
+                    </div>
+                    <div className="mt-3 flex items-baseline gap-2 text-5xl font-semibold tracking-tight text-white">
+                      <span className="text-xl font-medium text-white/70">about</span>
+                      {r.time}
+                      <span className="text-xl font-medium text-white/70">{r.unit}</span>
+                    </div>
+                  </div>
+                </Reveal>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* Charging */}
-      <section className="bg-white py-20 lg:py-24">
-        <div className="mx-auto max-w-6xl px-6 lg:px-10">
+      <section className="surface pb-24 lg:pb-32">
+        <div className="mx-auto max-w-6xl px-6">
           <Reveal>
-            <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
-              Recharge three ways
-            </h2>
+            <h2 className="headline">Recharge three ways.</h2>
           </Reveal>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
             {charging.map((c, i) => (
               <Reveal key={c.title} delay={i * 100}>
-                <h3 className="font-heading text-xl font-semibold text-apki-navy">{c.title}</h3>
-                <p className="mt-2 text-sm text-apki-charcoal/75">{c.text}</p>
+                <div className="card-alt h-full !p-8">
+                  <PixelIcon bitmap={c.bitmap} className="h-10 w-10 accent-text" />
+                  <h3 className="mt-6 text-2xl ink">{c.title}</h3>
+                  <p className="mt-3 text-base text-body">{c.text}</p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -297,13 +339,11 @@ export default function HomePage() {
       </section>
 
       {/* Trust and proof */}
-      <section className="bg-apki-navy py-20 text-white lg:py-24">
-        <div className="mx-auto max-w-4xl px-6 text-center lg:px-10">
+      <section className="surface-alt py-24 lg:py-32">
+        <div className="mx-auto max-w-4xl px-6 text-center">
           <Reveal>
-            <h2 className="font-heading text-3xl font-bold sm:text-4xl">
-              Built for the moments that matter
-            </h2>
-            <p className="mt-5 text-lg text-white/80">
+            <h2 className="headline">Built for the moments that matter.</h2>
+            <p className="lede mt-6">
               Since 2021 the APKI power station has been supplied to four UK
               electricity distribution network operators to keep customers&apos;
               homes running during outages, and it has been independently tested
@@ -311,10 +351,7 @@ export default function HomePage() {
               Designed and made in Lincoln by an ISO 9001 and ISO 14001 certified
               manufacturer.
             </p>
-            <Link
-              href="/resources"
-              className="mt-8 inline-block rounded-sm border border-white/60 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-apki-navy"
-            >
+            <Link href="/resources" className="btn btn-secondary mt-9">
               Manuals and test reports
             </Link>
           </Reveal>
@@ -322,23 +359,19 @@ export default function HomePage() {
       </section>
 
       {/* Specs */}
-      <section id="specs" className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-4xl px-6 lg:px-10">
+      <section id="specs" className="surface scroll-mt-14 py-24 lg:py-32">
+        <div className="mx-auto max-w-4xl px-6">
           <Reveal>
-            <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
-              Technical specification
-            </h2>
+            <h2 className="headline">Technical specification.</h2>
           </Reveal>
-          <div className="mt-10 divide-y divide-black/10 border-t border-black/10">
+          <div className="mt-12 border-t hairline">
             {shopSpecLabels
               .map((label) => specs.find((s) => s.label === label))
               .filter((row): row is NonNullable<typeof row> => Boolean(row))
               .map((row) => (
-                <div key={row.label} className="flex flex-col gap-1 py-3.5 sm:flex-row sm:gap-6">
-                  <div className="w-full shrink-0 text-xs font-semibold uppercase tracking-wide text-apki-charcoal/75 sm:w-60">
-                    {row.label}
-                  </div>
-                  <div className="text-sm text-apki-navy">{row.value}</div>
+                <div key={row.label} className="flex flex-col gap-1 border-b hairline py-5 sm:flex-row sm:gap-8">
+                  <div className="w-full shrink-0 text-sm muted sm:w-64">{row.label}</div>
+                  <div className="text-base ink">{row.value}</div>
                 </div>
               ))}
           </div>
@@ -346,27 +379,25 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="bg-paper py-20 lg:py-28">
-        <div className="mx-auto max-w-3xl px-6 lg:px-10">
+      <section id="faq" className="surface-alt scroll-mt-14 py-24 lg:py-32">
+        <div className="mx-auto max-w-3xl px-6">
           <Reveal>
-            <h2 className="font-heading text-3xl font-bold text-apki-navy sm:text-4xl">
-              Questions, answered
-            </h2>
+            <h2 className="headline">Questions, answered.</h2>
           </Reveal>
-          <div className="mt-10 divide-y divide-black/10 border-y border-black/10">
+          <div className="mt-12 border-t hairline">
             {faqs.map((f) => (
-              <details key={f.q} className="faq-item group py-4">
-                <summary className="flex items-center justify-between gap-6 font-heading text-lg font-semibold text-apki-navy">
+              <details key={f.q} className="faq-item group border-b hairline py-5">
+                <summary className="flex items-center justify-between gap-6 text-lg font-semibold ink">
                   {f.q}
-                  <span aria-hidden="true" className="faq-icon text-apki-green">+</span>
+                  <span aria-hidden="true" className="faq-icon text-2xl font-normal accent-text">+</span>
                 </summary>
-                <p className="mt-3 text-apki-charcoal/75">{f.a}</p>
+                <p className="mt-3 text-base text-body">{f.a}</p>
               </details>
             ))}
           </div>
-          <p className="mt-8 text-sm text-apki-charcoal/75">
+          <p className="mt-10 text-base muted">
             Still unsure?{" "}
-            <Link href="/contact" className="underline">Ask us a question</Link>.
+            <Link href="/contact" className="link-arrow">Ask us a question</Link>
           </p>
         </div>
       </section>

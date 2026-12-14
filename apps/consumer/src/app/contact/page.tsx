@@ -15,7 +15,7 @@ export default function ContactPage() {
       <PixelField />
       <div className="relative z-10 mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:px-10">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-apki-green">
+          <p className="text-sm font-semibold text-apki-green">
             Get in Touch
           </p>
           <h1 className="mt-4 font-heading text-4xl font-bold text-apki-navy sm:text-5xl">

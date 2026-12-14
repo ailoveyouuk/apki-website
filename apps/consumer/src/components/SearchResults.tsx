@@ -71,9 +71,9 @@ function SearchForm({ initial }: { initial: string }) {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="e.g. user manual, fault codes, UN38.3, returns"
-          className="min-w-0 flex-1 rounded-sm border border-black/20 px-4 py-3 text-base outline-none focus:border-apki-green"
+          className="min-w-0 flex-1 rounded-xl border border-black/20 px-4 py-3 text-base outline-none focus:border-apki-green"
         />
-        <button className="rounded-sm bg-apki-green px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white hover:bg-apki-navy">
+        <button className="rounded-full bg-apki-green px-6 py-3 text-sm font-semibold text-white hover:bg-apki-navy">
           Search
         </button>
       </form>
@@ -108,7 +108,7 @@ function Results({ query, hits, failed }: { query: string; hits: SearchHit[] | n
                 return (
                   <li key={h.id} className="py-5">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className={`rounded-sm px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ${TYPE_STYLE[h.type]}`}>{h.type}</span>
+                      <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${TYPE_STYLE[h.type]}`}>{h.type}</span>
                       {h.meta && <span className="text-xs text-apki-charcoal/75">{h.meta}</span>}
                     </div>
                     <h2 className="mt-2 text-lg font-semibold text-apki-navy">
