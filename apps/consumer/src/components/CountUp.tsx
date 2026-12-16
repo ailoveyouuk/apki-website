@@ -9,6 +9,7 @@ export default function CountUp({
   suffix = "",
   duration = 1400,
   delay = 0,
+  group = false,
 }: {
   to: number;
   decimals?: number;
@@ -16,6 +17,7 @@ export default function CountUp({
   suffix?: string;
   duration?: number;
   delay?: number;
+  group?: boolean;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState(0);
@@ -68,7 +70,7 @@ export default function CountUp({
   return (
     <span ref={ref}>
       {prefix}
-      {value.toFixed(decimals)}
+      {group ? value.toLocaleString("en-GB", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : value.toFixed(decimals)}
       {suffix}
     </span>
   );
