@@ -1,22 +1,23 @@
 // Figures behind the "Quiet. Clean. Ready when you are." infographics.
-//
-// null means "not yet measured": the infographic then shows a clear
-// "figure to be confirmed" state and NEVER an invented number. Fill these in
-// from a real test or the cell/BMS datasheet, then redeploy.
-export const measured = {
-  // Sound level of the unit in use, in dB(A), and how it was measured.
-  noiseDbA: null as number | null,
-  noiseCondition: "at 1 metre, under load",
-  // Charge lost in storage, in percent per month.
-  selfDischargePctPerMonth: null as number | null,
+// Never put an invented number in here; each value says where it came from.
+
+// Supplied by Alan (APKI), 16 Dec 2026.
+export const apki = {
+  // The unit is silent in use. No measured dB(A) figure exists yet, so the
+  // meter shows "silent" and never a number for the APKI.
+  silentInUse: true,
+  // Share of the charge lost after 12 months in standby, in percent.
+  standbyLossPctAfter12Months: 1,
 };
 
-// Typical everyday reference sounds for the dB scale. General reference values,
-// not APKI claims.
-export const noiseReferences = [
-  { label: "Whisper", db: 30 },
-  { label: "Quiet library", db: 40 },
-  { label: "Conversation", db: 60 },
-  { label: "Vacuum cleaner", db: 70 },
-  { label: "Petrol generator", db: 80 },
-];
+// Reference sounds for the simulated noise meter. General published figures,
+// not APKI claims. dB(A) = A-weighted decibels.
+export const noiseReferences = {
+  // Typical normal conversation: about 60 dB(A) (Caltrans, TechTarget; other
+  // sources give 55 to 70).
+  conversation: { label: "Normal conversation", db: 60, note: "about 60 dB(A)" },
+  // Conventional portable petrol generator at full load, measured at 7 m:
+  // about 80 dB(A). Quiet inverter generators are about 59 dB(A) at 7 m on a
+  // quarter load (Briggs & Stratton P2000).
+  generator: { label: "Petrol generator", db: 80, note: "about 80 dB(A) at 7 m" },
+};
