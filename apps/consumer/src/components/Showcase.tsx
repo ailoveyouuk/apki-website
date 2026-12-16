@@ -16,7 +16,7 @@ export type ShowcaseItem = {
   href: string;
   hrefLabel: string;
   panel: "outage" | "single" | "trio";
-  images: { src: string; alt: string; label?: string; icon?: string }[];
+  images: { src: string; alt: string; label?: string; icon?: string; pos?: string }[];
 };
 
 function useMedia(query: string) {
@@ -31,12 +31,8 @@ function useMedia(query: string) {
   return m;
 }
 
-function Device({ src, alt, className = "", style }: { src: string; alt: string; className?: string; style?: React.CSSProperties }) {
-  return (
-    <div className={`absolute inset-0 flex items-center justify-center p-[9%] ${className}`} style={style}>
-      <Image src={src} alt={alt} width={1400} height={1400} sizes="(min-width: 1024px) 40vw, 80vw" className="h-auto max-h-full w-auto max-w-full object-contain drop-shadow-[0_28px_28px_rgba(1,35,63,0.28)]" />
-    </div>
-  );
+function Photo({ src, alt, pos = "center", style, sizes = "(min-width: 1024px) 45vw, 92vw" }: { src: string; alt: string; pos?: string; style?: React.CSSProperties; sizes?: string }) {
+  return <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: pos, ...style }} />;
 }
 
 function Panel({ item, active }: { item: ShowcaseItem; active: boolean }) {
@@ -49,29 +45,31 @@ function Panel({ item, active }: { item: ShowcaseItem; active: boolean }) {
   }, [active, item.panel]);
 
   if (item.panel === "outage") {
-    const [off, on] = item.images;
+    const im = item.images[0];
     return (
       <div className="absolute inset-0 bg-[#050d16]">
-        <Device src={off.src} alt={lit ? "" : off.alt} style={{ filter: "brightness(0.16) saturate(0.6)" }} />
-        <div className="absolute inset-0 transition-opacity duration-[1400ms] ease-out" style={{ opacity: lit ? 1 : 0 }}>
-          <div className="absolute inset-0" style={{ background: "radial-gradient(60% 55% at 50% 55%, rgba(172,171,15,0.38), rgba(40,115,10,0.16) 55%, transparent 80%)" }} />
-          <Device src={on.src} alt={lit ? on.alt : ""} />
-        </div>
-        <div className="absolute left-5 top-5 rounded-full bg-white/12 px-4 py-1.5 text-sm font-medium text-white backdrop-blur">
+        <Photo
+          src={im.src}
+          alt={im.alt}
+          pos={im.pos}
+          style={{ filter: lit ? "none" : "brightness(0.2) saturate(0.6)", transition: "filter 1600ms ease-out" }}
+        />
+        <div className="absolute left-5 top-5 rounded-full bg-[#01233F]/90 px-4 py-1.5 text-sm font-medium text-white backdrop-blur">
           <span>{lit ? "Powered by APKI" : "Power cut"}</span>
         </div>
       </div>
     );
   }
   if (item.panel === "trio") {
-    const tones = ["#dfead6", "#e3e9ef", "#eee9dc"];
     return (
-      <div className="absolute inset-0 grid grid-cols-3 gap-2 bg-[var(--surface-alt)] p-2">
+      <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-2 bg-[var(--surface-alt)] p-2">
         {item.images.map((im, k) => (
-          <div key={im.src} className="relative overflow-hidden rounded-[24px]" style={{ background: tones[k % 3] }}>
-            <Device src={im.src} alt={im.alt} className="!p-[6%] !pb-[22%]" style={{ transform: active ? "scale(1)" : "scale(0.92)", transition: `transform 900ms ease-out ${k * 90}ms` }} />
-            <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 px-3 pb-3 text-sm font-medium text-[#01233F]">
-              {im.icon && <PixelIcon bitmap={ICONS[im.icon]} className="h-5 w-5 shrink-0 text-[#28730A]" />}
+          <div key={im.src} className={`relative overflow-hidden rounded-[24px] ${k === 0 ? "row-span-2" : ""}`}>
+            <div className="absolute inset-0" style={{ transform: active ? "scale(1)" : "scale(1.07)", transition: `transform 1100ms ease-out ${k * 90}ms` }}>
+              <Photo src={im.src} alt={im.alt} pos={im.pos} sizes="(min-width: 1024px) 28vw, 60vw" />
+            </div>
+            <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-[#01233F]/90 px-3 py-1.5 text-sm font-medium text-white backdrop-blur">
+              {im.icon && <PixelIcon bitmap={ICONS[im.icon]} className="h-4 w-4 shrink-0 text-white" />}
               {im.label}
             </div>
           </div>
@@ -81,8 +79,10 @@ function Panel({ item, active }: { item: ShowcaseItem; active: boolean }) {
   }
   const im = item.images[0];
   return (
-    <div className="absolute inset-0" style={{ background: item.id === "tools" ? "linear-gradient(160deg,#e3e9ef,#f1f4f7)" : "linear-gradient(160deg,#dfead6,#eef3e8)" }}>
-      <Device src={im.src} alt={im.alt} style={{ transform: active ? "scale(1)" : "scale(0.94)", transition: "transform 900ms ease-out" }} />
+    <div className="absolute inset-0 overflow-hidden bg-[var(--surface-alt)]">
+      <div className="absolute inset-0" style={{ transform: active ? "scale(1)" : "scale(1.06)", transition: "transform 1200ms ease-out" }}>
+        <Photo src={im.src} alt={im.alt} pos={im.pos} />
+      </div>
     </div>
   );
 }
@@ -186,7 +186,7 @@ export default function Showcase({ items }: { items: ShowcaseItem[] }) {
                 <Body item={it} />
                 {/* Phone and tablet: the scene opens under the tile. */}
                 {!desktop && on && (
-                  <div className="relative mt-5 aspect-[4/3] overflow-hidden rounded-3xl">
+                  <div className="relative mt-5 aspect-[4/3] overflow-hidden rounded-3xl" style={{ clipPath: "inset(0 round 24px)" }}>
                     <Panel item={it} active />
                   </div>
                 )}
@@ -200,7 +200,7 @@ export default function Showcase({ items }: { items: ShowcaseItem[] }) {
   );
 
   const scenes = (
-    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[36px] bg-[var(--surface-alt)] shadow-[0_30px_70px_-35px_rgba(1,35,63,0.5)]">
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[36px] bg-[var(--surface-alt)] shadow-[0_30px_70px_-35px_rgba(1,35,63,0.5)]" style={{ clipPath: "inset(0 round 36px)" }}>
       {items.map((it, i) => (
         <div
           key={it.id}

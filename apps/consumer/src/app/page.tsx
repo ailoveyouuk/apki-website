@@ -42,10 +42,7 @@ const showcaseItems: ShowcaseItem[] = [
     href: "/#runtimes",
     hrefLabel: "See how long it runs",
     panel: "outage",
-    images: [
-      { src: "/images/cutouts/pps-front.webp", alt: "APKI 2200Li portable power station in a dark room, switched off" },
-      { src: "/images/cutouts/pps-front.webp", alt: "APKI 2200Li portable power station switched on, its display lit and glowing against the dark" },
-    ],
+    images: [{ src: "/images/scenes/outage-cottage.webp", alt: "APKI 2200Li power station on a wooden table in a dark stone cottage, charging a phone beside a glowing lantern during a power cut", pos: "50% 62%" }],
   },
   {
     id: "anywhere",
@@ -56,7 +53,7 @@ const showcaseItems: ShowcaseItem[] = [
     href: "/#runtimes",
     hrefLabel: "See the runtimes",
     panel: "single",
-    images: [{ src: "/images/cutouts/pps-angle-1.webp", alt: "APKI 2200Li portable power station, front three-quarter view showing the UK sockets, display and USB ports" }],
+    images: [{ src: "/images/scenes/anywhere-truck-bed.webp", alt: "APKI 2200Li power station sitting on an open pickup truck bed, with a sunlit field and trees behind", pos: "50% 52%" }],
   },
   {
     id: "outdoors",
@@ -68,9 +65,9 @@ const showcaseItems: ShowcaseItem[] = [
     hrefLabel: "See how to recharge",
     panel: "trio",
     images: [
-      { src: "/images/cutouts/pps-angle-1.webp", alt: "APKI 2200Li portable power station, front left three-quarter view", label: "Campsites", icon: "TENT" },
-      { src: "/images/cutouts/pps-front.webp", alt: "APKI 2200Li portable power station, front view of the control panel", label: "Boats", icon: "BOAT" },
-      { src: "/images/cutouts/pps-angle-2.webp", alt: "APKI 2200Li portable power station, front right three-quarter view", label: "Vans", icon: "VAN" },
+      { src: "/images/scenes/campsite-tent.webp", alt: "APKI 2200Li power station on the groundsheet inside a green tent, looking out over a lake with camping gear stacked beside it", label: "Campsites", icon: "TENT", pos: "68% 60%" },
+      { src: "/images/scenes/boat-narrowboat.webp", alt: "APKI 2200Li power station fitted under a wooden bench in a narrowboat cabin, beside a wood burner and brass fittings", label: "Boats", icon: "BOAT", pos: "50% 62%" },
+      { src: "/images/scenes/van-kitchen.webp", alt: "APKI 2200Li power station on a wooden worktop in a camper van kitchen, with an electric kettle plugged in beside it", label: "Vans", icon: "VAN", pos: "50% 55%" },
     ],
   },
   {
@@ -82,7 +79,7 @@ const showcaseItems: ShowcaseItem[] = [
     href: "/#specs",
     hrefLabel: "See the specification",
     panel: "single",
-    images: [{ src: "/images/cutouts/pps-angle-2.webp", alt: "APKI 2200Li portable power station, front right three-quarter view showing the ventilation grille" }],
+    images: [{ src: "/images/scenes/tools-garage.webp", alt: "Three APKI 2200Li power stations lined up on a metal shelving unit in a workshop, with tools on the wall behind", pos: "50% 46%" }],
   },
 ];
 
