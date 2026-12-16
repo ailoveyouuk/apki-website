@@ -58,9 +58,9 @@ const showcaseItems: ShowcaseItem[] = [
   {
     id: "outdoors",
     title: "Vans, boats and campsites",
-    text: "Charge from your vehicle while you drive, top up from solar panels, and run a kettle, a hob or a projector when you stop.",
+    text: "Charge from your vehicle while you drive, top up from solar panels, and run a 2,000W kettle, a small hob or a projector when you stop.",
     icon: TENT,
-    chips: ["12V and 24V vehicle charging", "Solar, up to 200W", "Kettle, about 1 hour of boiling"],
+    chips: ["12V and 24V vehicle charging", "Solar, up to 200W", "2,000W kettle, about 1 hour of boiling"],
     href: "/#charging",
     hrefLabel: "See how to recharge",
     panel: "trio",
@@ -93,7 +93,7 @@ const runtimes = [
   { load: "Wi-Fi router", watts: "10W", time: "200", unit: "hours", icon: WIFI },
   { load: "Laptop and monitor", watts: "80W", time: "25", unit: "hours", icon: LAPTOP },
   { load: "Fridge-freezer", watts: "100W average", time: "20", unit: "hours", icon: FRIDGE },
-  { load: "Electric kettle", watts: "2,000W", time: "1", unit: "hour of boiling", icon: KETTLE },
+  { load: "Kettle (2,000W model)", watts: "2,000W", time: "1", unit: "hour of boiling", icon: KETTLE },
 ];
 
 const charging = [
