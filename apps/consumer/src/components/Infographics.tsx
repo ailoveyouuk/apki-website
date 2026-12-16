@@ -33,7 +33,8 @@ function useInView<T extends HTMLElement>() {
 /* Sound: a simulated noise meter (green, amber, red) comparing the APKI with
    a conversation and a petrol generator. */
 const SOURCES = [
-  { key: "apki", label: "APKI 2200Li", db: null as number | null, note: "Silent in use" },
+  { key: "apki", label: "APKI, everyday", db: null as number | null, note: "Silent in everyday use" },
+  { key: "fan", label: noiseReferences.computerFan.label, db: noiseReferences.computerFan.db as number | null, note: noiseReferences.computerFan.note },
   { key: "talk", label: noiseReferences.conversation.label, db: noiseReferences.conversation.db, note: noiseReferences.conversation.note },
   { key: "gen", label: noiseReferences.generator.label, db: noiseReferences.generator.db, note: noiseReferences.generator.note },
 ];
@@ -72,7 +73,7 @@ function Sound({ on }: { on: boolean }) {
   const src = SOURCES[idx];
   const base = src.db === null ? 1 : Math.round(((src.db - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * BLOCKS);
   const fill = on ? Math.max(1, Math.min(BLOCKS, base + (src.db === null ? 0 : jitter))) : 0;
-  const level = src.db === null ? "Quiet" : src.db <= 60 ? "Moderate" : "Loud";
+  const level = src.db === null || src.db < 60 ? "Quiet" : src.db <= 60 ? "Moderate" : "Loud";
 
   return (
     <div className="card-alt h-full !p-8 text-left">
@@ -81,11 +82,12 @@ function Sound({ on }: { on: boolean }) {
         <span className="eyebrow !text-base">Sound</span>
       </div>
       <div className="mt-6 min-h-[5.5rem]">
-        <div className="stat-number !text-[2.25rem]">Silent in use</div>
-        <div className="mt-2 text-sm muted">Quieter than a conversation, and far quieter than a generator.</div>
+        <div className="stat-number !text-[2.25rem]">Quiet operation</div>
+        <div className="mt-2 text-sm muted">Quieter than a conversation and far quieter than a generator.</div>
+        <div className="mt-1 text-xs muted">Active cooling runs only under short, heavy loads such as a kettle.</div>
       </div>
       <p className="sr-only">
-        The APKI 2200Li is silent in use. For comparison, normal conversation is about 60 dB(A) and a petrol generator is about 80 dB(A) measured at 7 metres.
+        The APKI 2200Li is quiet in operation and silent in everyday use. Active cooling switches on automatically only for short, heavy loads such as a kettle, and is as quiet as a standard computer fan, about 30 to 45 dB(A). For comparison, normal conversation is about 60 dB(A) and a petrol generator is about 80 dB(A) measured at 7 metres.
       </p>
 
       <div className="mt-6" aria-hidden="true">

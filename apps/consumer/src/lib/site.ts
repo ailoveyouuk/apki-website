@@ -10,4 +10,4 @@ export const CORPORATE_URL =
 export const SITE_NAME = "APKI 2200Li";
 
 export const SITE_DESCRIPTION =
-  "The APKI 2200Li portable power station: 2,220Wh of silent, fume-free backup power for your home, vehicle and outdoor life. Made in the UK, with free UK delivery, 30-day returns and a 2-year warranty.";
+  "The APKI 2200Li portable power station: 2,220Wh of quiet, fume-free backup power for your home, vehicle and outdoor life. Made in the UK, with free UK delivery, 30-day returns and a 2-year warranty.";

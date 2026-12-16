@@ -5,7 +5,7 @@ export const faqs = [
   },
   {
     q: "Is it safe to use indoors?",
-    a: "Yes. It is a battery, so there is no exhaust, no fuel and no noise. Keep it ventilated, dry and away from heat, and follow the safety instructions in the user manual.",
+    a: "Yes. It is a battery, so there is no exhaust and no fuel, and it is quiet in operation, silent in everyday use. Active cooling (a small fan) switches on automatically only for short, heavy loads such as a kettle, then switches off again when the load drops. Keep it ventilated, dry and away from heat, and follow the safety instructions in the user manual.",
   },
   {
     q: "Can I use it with home medical equipment?",

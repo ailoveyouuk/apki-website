@@ -19,7 +19,7 @@ export function generateMetadata(): Metadata {
   return {
     title: { absolute: "APKI 2200Li Portable Power Station: Home Backup Power, Made in the UK" },
     description:
-      "2,220Wh portable power station for power cuts, home working, vans and the outdoors. Silent, fume-free, made in the UK. Free UK delivery, 30-day returns, 2-year warranty.",
+      "2,220Wh portable power station for power cuts, home working, vans and the outdoors. Quiet, fume-free, made in the UK. Free UK delivery, 30-day returns, 2-year warranty.",
     alternates: { canonical: "/" },
     robots: shopEnabled() ? { index: true, follow: true } : { index: false, follow: true },
   };
@@ -36,7 +36,7 @@ const showcaseItems: ShowcaseItem[] = [
   {
     id: "outage",
     title: "When the power goes out",
-    text: "Keep the fridge, router, lights and phones going through a power cut. No fuel, no fumes and no noise, so it is safe to use indoors.",
+    text: "Keep the fridge, router, lights and phones going through a power cut. No fuel, no fumes and almost no noise, so it is safe to use indoors.",
     icon: BULB,
     chips: ["Wi-Fi router, about 200 hours", "Fridge-freezer, about 20 hours", "Lights and phones"],
     href: "/#runtimes",
@@ -208,7 +208,7 @@ export default function HomePage() {
             <p className="eyebrow">APKI 2200Li</p>
             <h1 className="display mt-4">Power that keeps going<ChargingDots /></h1>
             <p className="lede mx-auto mt-6 max-w-2xl">
-              A silent, fume-free power station for power cuts, home working and
+              A quiet, fume-free power station for power cuts, home working and
               life away from a socket. The same design supplied to UK
               electricity network operators, now for your home.
             </p>
