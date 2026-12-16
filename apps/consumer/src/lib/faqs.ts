@@ -21,7 +21,7 @@ export const faqs = [
   },
   {
     q: "How much is delivery?",
-    a: "Delivery to UK addresses is free and included in the price. International delivery is calculated at checkout.",
+    a: "Delivery to UK addresses is free. International delivery is calculated at checkout.",
   },
   {
     q: "What if I change my mind?",

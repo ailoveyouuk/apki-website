@@ -24,7 +24,13 @@ const PIXELS = [
   { x: 66, y: 34, size: 4, color: "var(--apki-navy)", op: 0.15, dur: 5.9, delay: 0.4 },
 ];
 
-export default function PixelField({ className = "" }: { className?: string }) {
+const LIGHT: Record<string, string> = {
+  "var(--apki-navy)": "#ffffff",
+  "var(--apki-green)": "#d9f0cc",
+  "var(--apki-yellow)": "#e6e45a",
+};
+
+export default function PixelField({ className = "", light = false }: { className?: string; light?: boolean }) {
   return (
     <div
       className={`pointer-events-none absolute inset-0 z-0 overflow-hidden ${className}`}
@@ -39,11 +45,11 @@ export default function PixelField({ className = "" }: { className?: string }) {
             top: `${p.y}%`,
             width: p.size,
             height: p.size,
-            backgroundColor: p.color,
+            backgroundColor: light ? LIGHT[p.color] ?? p.color : p.color,
             animationDuration: `${p.dur}s`,
             animationDelay: `${p.delay}s`,
-            ["--pixel-opacity-min" as string]: p.op * 0.5,
-            ["--pixel-opacity-max" as string]: p.op,
+            ["--pixel-opacity-min" as string]: (light ? 1.6 : 1) * p.op * 0.5,
+            ["--pixel-opacity-max" as string]: (light ? 1.8 : 1) * p.op,
           }}
         />
       ))}

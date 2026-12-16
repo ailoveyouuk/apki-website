@@ -21,8 +21,7 @@ export default function DeliveryReturnsPage() {
     >
       <h2>Delivery</h2>
       <p>
-        Delivery to addresses in the United Kingdom is free and included in the
-        price. For addresses outside the UK, the delivery charge and the
+        Delivery to addresses in the United Kingdom is free. For addresses outside the UK, the delivery charge and the
         estimated delivery date are shown at checkout before you pay. Because
         the APKI 2200Li contains a
         lithium battery, it is classed as dangerous goods for transport and is

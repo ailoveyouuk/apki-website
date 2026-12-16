@@ -396,3 +396,16 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 .stat-number { color: var(--accent); }
 .band-green .lede { color: rgb(255 255 255 / 0.92); }
+
+/* Charging dots: three dots lit in turn, 1 to 3 and back, like a charge indicator. */
+.charge-dots { display: inline-flex; margin-left: 0.04em; }
+.charge-dots span { color: var(--accent); animation: dot-chase 2s ease-in-out infinite; }
+.charge-dots span:nth-child(1) { animation-name: dot-a; }
+.charge-dots span:nth-child(2) { animation-name: dot-b; }
+.charge-dots span:nth-child(3) { animation-name: dot-c; }
+@keyframes dot-a { 0%, 100% { opacity: 1; } 25%, 75% { opacity: 0.18; } }
+@keyframes dot-b { 0%, 50%, 100% { opacity: 0.18; } 25%, 75% { opacity: 1; } }
+@keyframes dot-c { 0%, 25%, 75%, 100% { opacity: 0.18; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .charge-dots span { opacity: 1 !important; animation: none !important; }
+}

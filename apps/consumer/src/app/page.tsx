@@ -2,7 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import BuyBox from "@/components/BuyBox";
-import PixelIcon, { CAR, PLUG, SUN } from "@/components/PixelIcon";
+import PixelIcon, { BULB, CAR, FRIDGE, KETTLE, LAPTOP, PLUG, RETURN, SHIELD, SUN, TENT, TOOLS, TRUCK, WIFI } from "@/components/PixelIcon";
+import ChargingDots from "@/components/ChargingDots";
+import Infographics from "@/components/Infographics";
+import PixelField from "@/components/PixelField";
+import ProductViewer from "@/components/ProductViewer";
+import Showcase, { type ShowcaseItem } from "@/components/Showcase";
 import PixelUnionJack from "@/components/PixelUnionJack";
 import Reveal from "@/components/Reveal";
 import TrackEvent from "@/components/TrackEvent";
@@ -22,10 +27,72 @@ export function generateMetadata(): Metadata {
 }
 
 const trust = [
-  { big: "Free", text: "UK delivery, included in the price" },
-  { big: "30 days", text: "to return it, and we pay for collection" },
-  { big: "2 years", text: "of warranty cover" },
-  { big: "Made in", text: "Lincoln, England" },
+  { big: "Free", text: "UK delivery", icon: TRUCK },
+  { big: "30 days", text: "to return it, and we pay for collection", icon: RETURN },
+  { big: "2 years", text: "of warranty cover", icon: SHIELD },
+  { big: "Made in the UK", text: "Designed and manufactured in Britain", icon: null },
+];
+
+const settings = [
+  { src: "/images/scenes/truck.webp", alt: "APKI 2200Li portable power station in the boot of a 4x4 with the rear door open", label: "In the back of a 4x4" },
+  { src: "/images/scenes/van.webp", alt: "APKI 2200Li portable power station on the bed inside a campervan, with a field visible through the windows", label: "In a campervan" },
+  { src: "/images/scenes/boat.webp", alt: "APKI 2200Li portable power station on the towpath beside a moored canal narrowboat", label: "On a canal boat" },
+  { src: "/images/scenes/garage.webp", alt: "APKI 2200Li portable power station on a workbench in a garage workshop with a pegboard of tools behind", label: "In the garage" },
+  { src: "/images/scenes/connected.webp", alt: "APKI 2200Li portable power station with a USB-C cable and a UK three-pin plug connected", label: "Two cables, one unit" },
+];
+
+const showcaseItems: ShowcaseItem[] = [
+  {
+    id: "outage",
+    title: "When the power goes out",
+    text: "Keep the fridge, router, lights and phones going through a power cut. No fuel, no fumes and no noise, so it is safe to use indoors.",
+    icon: BULB,
+    chips: ["Wi-Fi router, about 200 hours", "Fridge-freezer, about 20 hours", "Lights and phones"],
+    href: "/#runtimes",
+    hrefLabel: "See how long it runs",
+    panel: "outage",
+    images: [
+      { src: "/images/scenes/dark.webp", alt: "A living room in the dark during a power cut, with the APKI 2200Li switched off on the coffee table" },
+      { src: "/images/scenes/lit.webp", alt: "The same living room with the APKI 2200Li switched on: its display is lit and the lamp is glowing from its power" },
+    ],
+  },
+  {
+    id: "anywhere",
+    title: "Working from anywhere",
+    text: "Run a laptop, monitor and router for a full working day away from a socket, in the garden office, the shed or the van.",
+    icon: LAPTOP,
+    chips: ["Laptop and monitor, about 25 hours", "Wi-Fi router, about 200 hours"],
+    href: "/#runtimes",
+    hrefLabel: "See the runtimes",
+    panel: "single",
+    images: [{ src: "/images/scenes/truck.webp", alt: "APKI 2200Li portable power station in the back of a 4x4 with the rear door open" }],
+  },
+  {
+    id: "outdoors",
+    title: "Vans, boats and campsites",
+    text: "Charge from your vehicle while you drive, top up from solar panels, and run a kettle, a hob or a projector when you stop.",
+    icon: TENT,
+    chips: ["12V and 24V vehicle charging", "Solar, up to 200W", "Kettle, about 1 hour of boiling"],
+    href: "/#charging",
+    hrefLabel: "See how to recharge",
+    panel: "trio",
+    images: [
+      { src: "/images/scenes/campsite.webp", alt: "APKI 2200Li portable power station on the ground beside a glowing tent and campfire at a hilltop campsite at dusk", label: "Campsite", focus: 0.3 },
+      { src: "/images/scenes/boat.webp", alt: "APKI 2200Li portable power station on the towpath beside a moored canal narrowboat", label: "Canal boat", focus: 0.84 },
+      { src: "/images/scenes/van.webp", alt: "APKI 2200Li portable power station inside a campervan", label: "Campervan", focus: 0.35 },
+    ],
+  },
+  {
+    id: "tools",
+    title: "Tools and events",
+    text: "2,000W of pure sine wave power runs power tools, sound systems and market stalls without a noisy generator.",
+    icon: TOOLS,
+    chips: ["2,000W pure sine wave", "No fumes", "No generator noise"],
+    href: "/#specs",
+    hrefLabel: "See the specification",
+    panel: "single",
+    images: [{ src: "/images/scenes/studio-shoot.webp", alt: "APKI 2200Li portable power station in the foreground of a photography studio, with a camera tripod and softbox behind" }],
+  },
 ];
 
 const stats = [
@@ -34,30 +101,11 @@ const stats = [
   { value: "18.9", unit: "kg", text: "in a single, carryable unit" },
 ];
 
-const uses = [
-  {
-    title: "When the power goes out",
-    text: "Keep the fridge, router, lights and phones going through a power cut. No fuel, no fumes and no noise, so it is safe to use indoors.",
-  },
-  {
-    title: "Working from anywhere",
-    text: "Run a laptop, monitor and router for a full working day away from a socket, in the garden office, the shed or the van.",
-  },
-  {
-    title: "Vans, boats and campsites",
-    text: "Charge from your vehicle while you drive, top up from solar panels, and run a kettle, a hob or a projector when you stop.",
-  },
-  {
-    title: "Tools and events",
-    text: "2,000W of pure sine wave power runs power tools, sound systems and market stalls without a noisy generator.",
-  },
-];
-
 const runtimes = [
-  { load: "Wi-Fi router", watts: "10W", time: "200", unit: "hours" },
-  { load: "Laptop and monitor", watts: "80W", time: "25", unit: "hours" },
-  { load: "Fridge-freezer", watts: "100W average", time: "20", unit: "hours" },
-  { load: "Electric kettle", watts: "2,000W", time: "1", unit: "hour of boiling" },
+  { load: "Wi-Fi router", watts: "10W", time: "200", unit: "hours", icon: WIFI },
+  { load: "Laptop and monitor", watts: "80W", time: "25", unit: "hours", icon: LAPTOP },
+  { load: "Fridge-freezer", watts: "100W average", time: "20", unit: "hours", icon: FRIDGE },
+  { load: "Electric kettle", watts: "2,000W", time: "1", unit: "hour of boiling", icon: KETTLE },
 ];
 
 const charging = [
@@ -165,11 +213,12 @@ export default function HomePage() {
       />
 
       {/* Hero and buy box */}
-      <section id="buy" className="hero-wash scroll-mt-14 pb-10 pt-16 text-center lg:pt-24">
-        <div className="mx-auto max-w-4xl px-6">
+      <section id="buy" className="hero-wash relative scroll-mt-14 overflow-hidden pb-10 pt-16 text-center lg:pt-24">
+        <PixelField />
+        <div className="relative z-10 mx-auto max-w-4xl px-6">
           <Reveal>
             <p className="eyebrow">APKI 2200Li</p>
-            <h1 className="display mt-4">Power that keeps going.</h1>
+            <h1 className="display mt-4">Power that keeps going<ChargingDots /></h1>
             <p className="lede mx-auto mt-6 max-w-2xl">
               A silent, fume-free power station for power cuts, home working and
               life away from a socket. The same design supplied to UK
@@ -186,39 +235,25 @@ export default function HomePage() {
         </div>
 
         <Reveal delay={200}>
-          <div className="mx-auto mt-12 max-w-4xl px-6">
-            <div className="shot overflow-hidden">
-              <Image
-                src={PRODUCT.images[0]}
-                alt="APKI 2200Li portable power station, front three-quarter view"
-                width={1200}
-                height={1200}
-                className="mx-auto h-auto w-full max-w-2xl"
-                priority
-              />
-            </div>
+          <div className="relative z-10 mx-auto mt-12 max-w-4xl px-6">
+            <ProductViewer />
           </div>
           <div
             role="region"
-            aria-label="More views of the APKI 2200Li"
+            aria-label="The APKI 2200Li in different settings"
             tabIndex={0}
-            className="scroll-row mx-auto mt-6 max-w-6xl px-6"
+            className="scroll-row relative z-10 mx-auto mt-8 max-w-6xl px-6"
           >
-            {PRODUCT.images.slice(1).map((src, i) => (
-              <div key={src} className="card-alt shot !p-2">
-                <Image
-                  src={src}
-                  alt={["APKI 2200Li portable power station, front", "APKI 2200Li portable power station, side angle", "APKI 2200Li portable power station, rear connections"][i] ?? "APKI 2200Li portable power station"}
-                  width={800}
-                  height={800}
-                  className="h-auto w-full"
-                />
-              </div>
+            {settings.map((st) => (
+              <figure key={st.src} className="card-alt shot !p-0">
+                <Image src={st.src} alt={st.alt} width={1400} height={1050} sizes="(min-width: 768px) 420px, 80vw" className="h-auto w-full" />
+                <figcaption className="px-5 py-3 text-left text-sm font-medium text-[#01233F]">{st.label}</figcaption>
+              </figure>
             ))}
           </div>
         </Reveal>
 
-        <p className="mx-auto mt-10 max-w-md px-6 text-xs muted">
+        <p className="relative z-10 mx-auto mt-10 max-w-md px-6 text-xs muted">
           Solar panels not supplied. Buying for an organisation, fleet or
           deployment?{" "}
           <a href={`${CORPORATE_URL}/contact`} className="underline underline-offset-2">
@@ -233,6 +268,7 @@ export default function HomePage() {
         <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-10 px-6 py-14 lg:grid-cols-4">
           {trust.map((t) => (
             <li key={t.big}>
+              {t.icon ? <PixelIcon bitmap={t.icon} className="mb-4 h-7 w-7 accent-text" /> : <PixelUnionJack className="mb-4 h-5 w-10" />}
               <div className="text-3xl font-semibold tracking-tight ink">{t.big}</div>
               <div className="mt-1.5 text-sm muted">{t.text}</div>
             </li>
@@ -263,33 +299,26 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
+          <Infographics />
         </div>
       </section>
 
       {/* What it is for */}
-      <section id="what-it-runs" className="surface-alt scroll-mt-14 py-24 lg:py-32">
+      <section id="what-it-runs" className="surface-alt scroll-mt-14 pt-24 lg:pt-32">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
             <h2 className="headline">Made for real life.</h2>
           </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {uses.map((u, i) => (
-              <Reveal key={u.title} delay={i * 80}>
-                <div className="card h-full !p-8 lg:!p-10">
-                  <h3 className="text-2xl ink">{u.title}</h3>
-                  <p className="mt-3 text-lg text-body">{u.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Showcase items={showcaseItems} />
         </div>
       </section>
 
       {/* Runtimes */}
-      <section className="surface py-24 lg:py-32">
+      <section id="runtimes" className="surface scroll-mt-14 py-24 lg:py-32">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="panel px-8 py-14 lg:px-16 lg:py-20">
-            <Reveal>
+          <div className="panel relative overflow-hidden px-8 py-14 lg:px-16 lg:py-20">
+            <PixelField light />
+            <Reveal className="relative z-10">
               <h2 className="headline !text-white">How long will it last?</h2>
               <p className="mt-4 max-w-2xl text-lg text-white/92">
                 With 2,220Wh of storage, runtime depends on what you plug in.
@@ -298,12 +327,13 @@ export default function HomePage() {
                 hard each appliance works.
               </p>
             </Reveal>
-            <div className="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2">
+            <div className="relative z-10 mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/15 sm:grid-cols-2">
               {runtimes.map((r, i) => (
                 <Reveal key={r.load} delay={i * 80}>
-                  <div className="h-full bg-[#01233f] p-8">
-                    <div className="text-sm text-white/90">
-                      {r.load} <span className="text-white/85">({r.watts})</span>
+                  <div className="h-full bg-[var(--panel)] p-8">
+                    <div className="flex items-center gap-3 text-sm text-white/90">
+                      <PixelIcon bitmap={r.icon} className="h-6 w-6 text-white" />
+                      <span>{r.load} <span className="text-white/85">({r.watts})</span></span>
                     </div>
                     <div className="mt-3 flex items-baseline gap-2 text-5xl font-semibold tracking-tight text-white">
                       <span className="text-xl font-medium text-white/90">about</span>
@@ -319,7 +349,7 @@ export default function HomePage() {
       </section>
 
       {/* Charging */}
-      <section className="surface pb-24 lg:pb-32">
+      <section id="charging" className="surface scroll-mt-14 pb-24 lg:pb-32">
         <div className="mx-auto max-w-6xl px-6">
           <Reveal>
             <h2 className="headline">Recharge three ways.</h2>
@@ -348,7 +378,7 @@ export default function HomePage() {
               electricity distribution network operators to keep customers&apos;
               homes running during outages, and it has been independently tested
               on home medical equipment at Queens Medical Centre, Nottingham.
-              Designed and made in Lincoln by an ISO 9001 and ISO 14001 certified
+              Designed and made in the UK by an ISO 9001 and ISO 14001 certified
               manufacturer.
             </p>
             <Link href="/resources" className="btn btn-secondary mt-9">
@@ -403,11 +433,12 @@ export default function HomePage() {
       </section>
 
       {/* Closing band, in the corporate site's brand green */}
-      <section className="band-green py-20 text-center lg:py-28">
-        <div className="mx-auto max-w-3xl px-6">
+      <section className="band-green relative overflow-hidden py-20 text-center lg:py-28">
+        <PixelField light />
+        <div className="relative z-10 mx-auto max-w-3xl px-6">
           <h2 className="headline text-white">Power that keeps going.</h2>
           <p className="lede mx-auto mt-4 max-w-xl text-white/85">
-            Made in Lincoln, supplied to UK electricity network operators, and now available for your home.
+            Made in the UK, supplied to UK electricity network operators, and now available for your home.
           </p>
           <Link href="/#buy" className="btn btn-on-panel mt-8">Back to the APKI 2200Li</Link>
         </div>
