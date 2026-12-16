@@ -126,7 +126,7 @@ function Sound({ on }: { on: boolean }) {
               setIdx(i);
               setPaused(true);
             }}
-            className={`rounded-full border hairline px-3 py-1.5 text-xs font-medium transition-colors ${i === idx ? "bg-[var(--accent)] text-white" : "ink"}`}
+            className={`rounded-full border hairline px-3 py-1.5 text-xs font-medium transition-colors ${i === idx ? "border-[#28730A] bg-[#28730A] text-white" : "ink"}`}
           >
             {x.label}
           </button>
