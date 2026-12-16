@@ -3,7 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import PixelIcon from "@/components/PixelIcon";
+import PixelIcon, { BOAT, TENT, VAN } from "@/components/PixelIcon";
+
+const ICONS: Record<string, string[]> = { TENT, BOAT, VAN };
 
 export type ShowcaseItem = {
   id: string;
@@ -14,7 +16,7 @@ export type ShowcaseItem = {
   href: string;
   hrefLabel: string;
   panel: "outage" | "single" | "trio";
-  images: { src: string; alt: string; label?: string; focus?: number }[];
+  images: { src: string; alt: string; label?: string; icon?: string }[];
 };
 
 function useMedia(query: string) {
@@ -29,6 +31,14 @@ function useMedia(query: string) {
   return m;
 }
 
+function Device({ src, alt, className = "", style }: { src: string; alt: string; className?: string; style?: React.CSSProperties }) {
+  return (
+    <div className={`absolute inset-0 flex items-center justify-center p-[9%] ${className}`} style={style}>
+      <Image src={src} alt={alt} width={1400} height={1400} sizes="(min-width: 1024px) 40vw, 80vw" className="h-auto max-h-full w-auto max-w-full object-contain drop-shadow-[0_28px_28px_rgba(1,35,63,0.28)]" />
+    </div>
+  );
+}
+
 function Panel({ item, active }: { item: ShowcaseItem; active: boolean }) {
   const [lit, setLit] = useState(false);
   useEffect(() => {
@@ -39,31 +49,42 @@ function Panel({ item, active }: { item: ShowcaseItem; active: boolean }) {
   }, [active, item.panel]);
 
   if (item.panel === "outage") {
-    const [dark, on] = item.images;
+    const [off, on] = item.images;
     return (
-      <>
-        <Image src={dark.src} alt={lit ? "" : dark.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
-        <Image src={on.src} alt={lit ? on.alt : ""} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover transition-opacity duration-[1400ms] ease-out" style={{ opacity: lit ? 1 : 0 }} />
-        <div className="absolute left-5 top-5 rounded-full bg-black/55 px-4 py-1.5 text-sm font-medium text-white backdrop-blur">
-          <span className="transition-opacity duration-500">{lit ? "Powered by APKI" : "Power cut"}</span>
+      <div className="absolute inset-0 bg-[#050d16]">
+        <Device src={off.src} alt={lit ? "" : off.alt} style={{ filter: "brightness(0.16) saturate(0.6)" }} />
+        <div className="absolute inset-0 transition-opacity duration-[1400ms] ease-out" style={{ opacity: lit ? 1 : 0 }}>
+          <div className="absolute inset-0" style={{ background: "radial-gradient(60% 55% at 50% 55%, rgba(172,171,15,0.38), rgba(40,115,10,0.16) 55%, transparent 80%)" }} />
+          <Device src={on.src} alt={lit ? on.alt : ""} />
         </div>
-      </>
+        <div className="absolute left-5 top-5 rounded-full bg-white/12 px-4 py-1.5 text-sm font-medium text-white backdrop-blur">
+          <span>{lit ? "Powered by APKI" : "Power cut"}</span>
+        </div>
+      </div>
     );
   }
   if (item.panel === "trio") {
+    const tones = ["#dfead6", "#e3e9ef", "#eee9dc"];
     return (
       <div className="absolute inset-0 grid grid-cols-3 gap-2 bg-[var(--surface-alt)] p-2">
         {item.images.map((im, k) => (
-          <div key={im.src} className="relative overflow-hidden rounded-[24px]">
-            <Image src={im.src} alt={im.alt} fill sizes="(min-width: 1024px) 20vw, 33vw" className="object-cover" style={{ objectPosition: `${(im.focus ?? 0.5) * 100}% 50%`, transform: active ? "scale(1)" : "scale(1.08)", transition: `transform 1.2s ease-out ${k * 120}ms` }} />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 to-transparent px-3 pb-3 pt-10 text-sm font-medium text-white">{im.label}</div>
+          <div key={im.src} className="relative overflow-hidden rounded-[24px]" style={{ background: tones[k % 3] }}>
+            <Device src={im.src} alt={im.alt} className="!p-[6%] !pb-[22%]" style={{ transform: active ? "scale(1)" : "scale(0.92)", transition: `transform 900ms ease-out ${k * 90}ms` }} />
+            <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 px-3 pb-3 text-sm font-medium text-[#01233F]">
+              {im.icon && <PixelIcon bitmap={ICONS[im.icon]} className="h-5 w-5 shrink-0 text-[#28730A]" />}
+              {im.label}
+            </div>
           </div>
         ))}
       </div>
     );
   }
   const im = item.images[0];
-  return <Image src={im.src} alt={im.alt} fill sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />;
+  return (
+    <div className="absolute inset-0" style={{ background: item.id === "tools" ? "linear-gradient(160deg,#e3e9ef,#f1f4f7)" : "linear-gradient(160deg,#dfead6,#eef3e8)" }}>
+      <Device src={im.src} alt={im.alt} style={{ transform: active ? "scale(1)" : "scale(0.94)", transition: "transform 900ms ease-out" }} />
+    </div>
+  );
 }
 
 function Body({ item }: { item: ShowcaseItem }) {

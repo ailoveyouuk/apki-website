@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import BuyBox from "@/components/BuyBox";
@@ -33,14 +32,6 @@ const trust = [
   { big: "Made in the UK", text: "Designed and manufactured in Britain", icon: null },
 ];
 
-const settings = [
-  { src: "/images/scenes/truck.webp", alt: "APKI 2200Li portable power station in the boot of a 4x4 with the rear door open", label: "In the back of a 4x4" },
-  { src: "/images/scenes/van.webp", alt: "APKI 2200Li portable power station on the bed inside a campervan, with a field visible through the windows", label: "In a campervan" },
-  { src: "/images/scenes/boat.webp", alt: "APKI 2200Li portable power station on the towpath beside a moored canal narrowboat", label: "On a canal boat" },
-  { src: "/images/scenes/garage.webp", alt: "APKI 2200Li portable power station on a workbench in a garage workshop with a pegboard of tools behind", label: "In the garage" },
-  { src: "/images/scenes/connected.webp", alt: "APKI 2200Li portable power station with a USB-C cable and a UK three-pin plug connected", label: "Two cables, one unit" },
-];
-
 const showcaseItems: ShowcaseItem[] = [
   {
     id: "outage",
@@ -52,8 +43,8 @@ const showcaseItems: ShowcaseItem[] = [
     hrefLabel: "See how long it runs",
     panel: "outage",
     images: [
-      { src: "/images/scenes/dark.webp", alt: "A living room in the dark during a power cut, with the APKI 2200Li switched off on the coffee table" },
-      { src: "/images/scenes/lit.webp", alt: "The same living room with the APKI 2200Li switched on: its display is lit and the lamp is glowing from its power" },
+      { src: "/images/cutouts/pps-front.webp", alt: "APKI 2200Li portable power station in a dark room, switched off" },
+      { src: "/images/cutouts/pps-front.webp", alt: "APKI 2200Li portable power station switched on, its display lit and glowing against the dark" },
     ],
   },
   {
@@ -65,7 +56,7 @@ const showcaseItems: ShowcaseItem[] = [
     href: "/#runtimes",
     hrefLabel: "See the runtimes",
     panel: "single",
-    images: [{ src: "/images/scenes/truck.webp", alt: "APKI 2200Li portable power station in the back of a 4x4 with the rear door open" }],
+    images: [{ src: "/images/cutouts/pps-angle-1.webp", alt: "APKI 2200Li portable power station, front three-quarter view showing the UK sockets, display and USB ports" }],
   },
   {
     id: "outdoors",
@@ -77,9 +68,9 @@ const showcaseItems: ShowcaseItem[] = [
     hrefLabel: "See how to recharge",
     panel: "trio",
     images: [
-      { src: "/images/scenes/campsite.webp", alt: "APKI 2200Li portable power station on the ground beside a glowing tent and campfire at a hilltop campsite at dusk", label: "Campsite", focus: 0.3 },
-      { src: "/images/scenes/boat.webp", alt: "APKI 2200Li portable power station on the towpath beside a moored canal narrowboat", label: "Canal boat", focus: 0.84 },
-      { src: "/images/scenes/van.webp", alt: "APKI 2200Li portable power station inside a campervan", label: "Campervan", focus: 0.35 },
+      { src: "/images/cutouts/pps-angle-1.webp", alt: "APKI 2200Li portable power station, front left three-quarter view", label: "Campsites", icon: "TENT" },
+      { src: "/images/cutouts/pps-front.webp", alt: "APKI 2200Li portable power station, front view of the control panel", label: "Boats", icon: "BOAT" },
+      { src: "/images/cutouts/pps-angle-2.webp", alt: "APKI 2200Li portable power station, front right three-quarter view", label: "Vans", icon: "VAN" },
     ],
   },
   {
@@ -91,7 +82,7 @@ const showcaseItems: ShowcaseItem[] = [
     href: "/#specs",
     hrefLabel: "See the specification",
     panel: "single",
-    images: [{ src: "/images/scenes/studio-shoot.webp", alt: "APKI 2200Li portable power station in the foreground of a photography studio, with a camera tripod and softbox behind" }],
+    images: [{ src: "/images/cutouts/pps-angle-2.webp", alt: "APKI 2200Li portable power station, front right three-quarter view showing the ventilation grille" }],
   },
 ];
 
@@ -237,19 +228,6 @@ export default function HomePage() {
         <Reveal delay={200}>
           <div className="relative z-10 mx-auto mt-12 max-w-4xl px-6">
             <ProductViewer />
-          </div>
-          <div
-            role="region"
-            aria-label="The APKI 2200Li in different settings"
-            tabIndex={0}
-            className="scroll-row relative z-10 mx-auto mt-8 max-w-6xl px-6"
-          >
-            {settings.map((st) => (
-              <figure key={st.src} className="card-alt shot !p-0">
-                <Image src={st.src} alt={st.alt} width={1400} height={1050} sizes="(min-width: 768px) 420px, 80vw" className="h-auto w-full" />
-                <figcaption className="px-5 py-3 text-left text-sm font-medium text-[#01233F]">{st.label}</figcaption>
-              </figure>
-            ))}
           </div>
         </Reveal>
 

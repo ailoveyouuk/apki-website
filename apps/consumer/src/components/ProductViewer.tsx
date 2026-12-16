@@ -15,7 +15,8 @@ export default function ProductViewer() {
   return (
     <div>
       <div className="relative mx-auto aspect-[4/3] w-full max-w-3xl overflow-hidden rounded-[36px] shadow-[0_30px_70px_-35px_rgba(1,35,63,0.45)]">
-        <Image src="/images/scenes/studio-empty.webp" alt="" fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover" priority />
+        <div aria-hidden="true" className="absolute inset-0" style={{ background: "linear-gradient(180deg,#f4f6f3 0%,#e9efe5 62%,#dde7d6 100%)" }} />
+        <div aria-hidden="true" className="absolute left-1/2 bottom-[18%] h-[5%] w-[44%] -translate-x-1/2 rounded-[50%] bg-[#01233F]/25 blur-xl" />
         {views.map((v, k) => (
           <div
             key={v.src}
