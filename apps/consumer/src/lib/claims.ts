@@ -20,6 +20,8 @@ export const apki = {
   weightKg: 18.9,
   // The site's runtime examples assume about 2,000Wh is usable.
   usableWh: 2000,
+  // mAh depends on voltage. 3.7V is the basis power banks quote; 12V gives Ah.
+  mahBasisVolts: 3.7,
 };
 
 // Reference sounds for the simulated noise meter. General published figures,
@@ -31,11 +33,14 @@ export const noiseReferences = {
   computerFan: { label: "APKI, active cooling", db: 38, note: "Active cooling, as quiet as a standard computer fan (about 30 to 45 dB(A))" },
   // Normal conversation: 60 dB (CDC/NIOSH "Noise Levels by Decibels").
   conversation: { label: "Normal conversation", db: 60, note: "about 60 dB(A)" },
-  // Conventional (open-frame) petrol generators run about 65 to 85 dB(A) at
-  // 7 m (dBSkeptic review of published figures; Bluetti and RV Electricity
-  // give 68 to 80). Drawn at 75, the middle of that range. Premium inverter
-  // generators are quieter: Honda EU2200i is 57 dB(A) at rated load, 7 m.
-  generator: { label: "Petrol generator", db: 75, note: "typically 65 to 85 dB(A) at 7 m" },
+  // Average of five manufacturers' published figures for 3 to 3.6 kW
+  // conventional (open-frame) petrol generators, at about 7 m (23 ft):
+  // Champion CPG4000E1 68, Hyundai HY3800LEK-2 70, Pramac E3250 66,
+  // Multiquip GA36HRNC2 76 (at 23 ft), Westinghouse WGen3600 69. Mean 69.8,
+  // shown as 70. There is no industry test standard, so conditions vary.
+  // Premium inverter generators are quieter: Honda EU2200i is 57 dB(A) at
+  // rated load, 7 m.
+  generator: { label: "Petrol generator", db: 70, note: "average of five manufacturers' published figures, about 70 dB(A) at 7 m" },
 };
 
 // Weight comparison (kg).
@@ -44,13 +49,25 @@ export const weightReferences = {
   // specification: dry 21.1 kg, wet (oil and a full 3.6 L tank) 24.04 kg.
   generatorDryKg: 21.1,
   generatorWetKg: 24.04,
-  // Manufacturer-published weights of eight 2kWh-class portable power
-  // stations (2,000 to 2,074Wh), 2024 to 2026. Brands are deliberately not shown
-  // on the site; the model list is kept in the project notes.
-  competitorKg: [16.2, 17.9, 18.9, 19.5, 23.0, 24.2, 27.9, 28.3],
+  // Like-for-like electric units: only portable power stations with at least
+  // the APKI's capacity (2,220Wh) and continuous output (2,000W), from
+  // manufacturer-published specifications. Brands are not shown on the site;
+  // the model list is in the project notes. None is lighter than the APKI.
+  // [kg, kWh]: Anker F2600 31.6, 2.560; Jackery 3000 Pro 29.0, 3.024;
+  // Jackery 3000 v2 27.0, 3.072; Bluetti Elite 300 26.3, 3.014;
+  // Anker F3000 41.5, 3.072; EcoFlow DELTA Pro 3 51.5, 4.096.
+  competitors: [
+    { kg: 31.6, kwh: 2.56 },
+    { kg: 29.0, kwh: 3.024 },
+    { kg: 27.0, kwh: 3.072 },
+    { kg: 26.3, kwh: 3.014 },
+    { kg: 41.5, kwh: 3.072 },
+    { kg: 51.5, kwh: 4.096 },
+  ],
 };
-export const competitorAvgKg =
-  Math.round((weightReferences.competitorKg.reduce((a, b) => a + b, 0) / weightReferences.competitorKg.length) * 10) / 10;
+const comp = weightReferences.competitors;
+export const competitorAvgKg = Math.round((comp.reduce((a, c) => a + c.kg, 0) / comp.length) * 10) / 10;
+export const competitorAvgKgPerKwh = Math.round((comp.reduce((a, c) => a + c.kg / c.kwh, 0) / comp.length) * 10) / 10;
 
 // Emissions comparison (grams of CO2).
 // Petrol: 8,887 g CO2 per US gallon (EPA) = about 2,348 g per litre.
@@ -76,17 +93,26 @@ export const sources = {
   weight: [
     { label: "Honda EU22i generator specification (21.1 kg dry)", href: "https://honda.co.uk/content/dam/local/uk/brochures/industrial/EU22i%20Generator%20Launch%20Leaflet.pdf" },
     { label: "Honda EU2200i technical specifications (24.04 kg wet)", href: "https://hondanews.com/en-US/power-equipment/releases/release-60f8b86b82a14607a3e13e208c572efc-honda-eu2200i-super-quiet-series-generator-technical-specifications" },
+    { label: "Electric unit specification 1 (2,560Wh)", href: "https://www.ankersolix.com/au/products//f2600" },
+    { label: "2 (3,024Wh)", href: "https://www.jackery.com/pages/solar-generator-3000-pro-event" },
+    { label: "3 (3,072Wh)", href: "https://www.lowes.com/pd/Jackery-Jackery-Explorer-3000-v2-Portable-Power-Station/5016164809" },
+    { label: "4 (3,014Wh)", href: "https://checkout.bluettipower.eu/products/elite-300-portable-power-station-uk-plug" },
+    { label: "5 (3,072Wh)", href: "https://www.ankersolix.com/ca/f3000" },
+    { label: "6 (4,096Wh)", href: "https://www.123elec.com/media/wysiwyg/telechargement/document/DP3+EB%20Techsheet.pdf" },
   ] as Source[],
   noise: [
-    { label: "CDC/NIOSH, Noise Levels by Decibels", href: "https://stacks.cdc.gov/view/cdc/78630" },
-    { label: "Tom's Hardware, PC noise scale", href: "https://www.tomshardware.com/reviews/cpus-finally-make-pcs-faster-quieter,1678-2.html" },
-    { label: "dBSkeptic, generator noise data", href: "https://dbskeptic.com/quiet-generators/quietest-generator/" },
-    { label: "Honda EU2200i, 57 dB(A) at rated load", href: "https://direct.powerequipment.honda.com/generators/models/eb2200i" },
+    { label: "CDC/NIOSH, Noise Levels by Decibels (conversation)", href: "https://stacks.cdc.gov/view/cdc/78630" },
+    { label: "Tom's Hardware, PC noise scale (computer fan)", href: "https://www.tomshardware.com/reviews/cpus-finally-make-pcs-faster-quieter,1678-2.html" },
+    { label: "Champion CPG4000E1 (68)", href: "https://cdn.shopify.com/s/files/1/0619/6428/8220/files/Champion-CPG4000E1-Brochure.pdf" },
+    { label: "Hyundai HY3800LEK-2 (70)", href: "https://www.screwfix.com/p/hyundai-hy3800lek-2-3-2kw-site-petrol-generator-230v/519xj" },
+    { label: "Pramac E3250 (66)", href: "https://hertstools.co.uk/wp-content/uploads/2018/01/PRAMAC-3-KVA-Generator-E3250-HTC.pdf" },
+    { label: "Multiquip GA36HRNC2 (76)", href: "https://service.multiquip.com/pdfs/GA36HRNC2_Data_Sheet.pdf" },
+    { label: "Westinghouse WGen3600 (69)", href: "https://apelectric.com/content/PDF/Westpro/wgen3600_spec_sheet.pdf" },
+    { label: "Honda EU2200i inverter generator (57)", href: "https://direct.powerequipment.honda.com/generators/models/eb2200i" },
   ] as Source[],
   emissions: [
     { label: "US EPA, CO2 per gallon of petrol", href: "https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle" },
     { label: "Honda EU2200i, fuel and run-time specification", href: "https://direct.powerequipment.honda.com/generators/models/eu2200i" },
-    { label: "DESNZ, UK greenhouse gas conversion factors", href: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025" },
   ] as Source[],
   standby: [] as Source[],
 };

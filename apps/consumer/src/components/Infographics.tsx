@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import PixelIcon, { SPEAKER, LEAF, BATTERY, NOFUMES, BOLT, WEIGHT, CLOCK, HOUSE, TOOLS } from "@/components/PixelIcon";
 import CountUp from "@/components/CountUp";
-import { apki, noiseReferences, weightReferences, competitorAvgKg, emissions, sources, type Source } from "@/lib/claims";
+import { apki, noiseReferences, weightReferences, competitorAvgKg, competitorAvgKgPerKwh, emissions, sources, type Source } from "@/lib/claims";
 
 const SCALE_MIN = 30;
 const SCALE_MAX = 90;
@@ -134,9 +134,9 @@ function Sound() {
         <>
           <div className="stat-number mt-6 !text-[2.5rem] lg:!text-[3.25rem]">Quiet operation</div>
           <p className="mt-3 text-base text-body lg:text-lg">Quieter than a conversation and far quieter than a generator.</p>
-          <p className="mt-2 text-xs muted">Active cooling runs only under short, heavy loads such as a kettle.</p>
+          <p className="mt-2 text-xs muted">Active cooling runs only under short, heavy loads such as a 2,000W kettle.</p>
           <p className="sr-only">
-            The APKI 2200Li is quiet in operation and silent in everyday use. Active cooling switches on automatically only for short, heavy loads such as a kettle, and is as quiet as a standard computer fan, about 30 to 45 dB(A). For comparison, normal conversation is about 60 dB(A) and a conventional petrol generator is typically 65 to 85 dB(A) measured at 7 metres.
+            The APKI 2200Li is quiet in operation and silent in everyday use. Active cooling switches on automatically only for short, heavy loads such as a 2,000W kettle, and is as quiet as a standard computer fan, about 30 to 45 dB(A). For comparison, normal conversation is about 60 dB(A) and a petrol generator is about 70 dB(A) measured at 7 metres.
           </p>
         </>
       }
@@ -182,7 +182,7 @@ function Sound() {
           </button>
         ))}
       </div>
-      <Sources items={sources.noise} note="Simulated meter, not a live recording. Reference levels are typical published figures; quieter premium inverter generators exist (one is rated 57 dB(A) at rated load)." />
+      <Sources items={sources.noise} note="Simulated meter, not a live recording. Generator: average of five manufacturers' published figures for 3 to 3.6 kW open-frame models (66 to 76 dB(A) at about 7 m; there is no industry test standard). Quieter premium inverter generators exist (one is rated 57 dB(A))." />
     </Stage>
   );
 }
@@ -196,6 +196,8 @@ function Power() {
   const share = Math.round((apki.capacityWh / 1000 / kwhPerDay) * 100);
   const sawMin = Math.round((apki.usableWh / 1500) * 60);
   const laptopH = Math.round(apki.usableWh / 50);
+  const mah = Math.round((apki.capacityWh / apki.mahBasisVolts) * 1000);
+  const ah12 = Math.round(apki.capacityWh / 12);
   const loads = [
     { label: "Circular saw", w: 1500, colour: "var(--accent)" },
     { label: "Laptop", w: 50, colour: "#01233F" },
@@ -217,6 +219,9 @@ function Power() {
           </div>
           <p className="mt-2 text-base text-body lg:text-lg">
             About {share}% of a typical UK home&apos;s daily electricity, in one carryable unit.
+          </p>
+          <p className="mt-2 text-sm text-body lg:text-base">
+            <span className="ink font-semibold">{fmt(mah)} mAh</span> at {apki.mahBasisVolts}V, the power bank rating, or <span className="ink font-semibold">{ah12} Ah</span> at 12V.
           </p>
           <ul className="mt-5 grid gap-3 text-sm text-body lg:text-base">
             {[
@@ -272,25 +277,26 @@ function Power() {
       </div>
       <Sources
         items={sources.capacity}
-        note={`Approximate; assumes about ${fmt(apki.usableWh)}Wh usable. Typical household use is Ofgem's 2,500 kWh a year (medium). Power tool ratings vary by model.`}
+        note={`Approximate; assumes about ${fmt(apki.usableWh)}Wh usable. mAh and Ah are the Wh figure divided by the voltage; a different voltage gives a different number. Typical household use is Ofgem's 2,500 kWh a year (medium). Power tool ratings vary by model.`}
       />
     </Stage>
   );
 }
 
-/* Weight: against a petrol generator and the average comparable electric unit. */
+/* Weight: against a petrol generator and the average like-for-like electric unit. */
 function Weight() {
   const [stageRef, on] = useInView<HTMLDivElement>();
-  const { generatorDryKg, generatorWetKg, competitorKg } = weightReferences;
-  const max = 30;
+  const { generatorDryKg, generatorWetKg, competitors } = weightReferences;
+  const max = 55;
   const lighterThanAvg = Math.round((1 - apki.weightKg / competitorAvgKg) * 100);
   const lighterThanGen = Math.round((1 - apki.weightKg / generatorWetKg) * 100);
-  const lo = Math.min(...competitorKg);
-  const hi = Math.max(...competitorKg);
+  const lo = Math.min(...competitors.map((c) => c.kg));
+  const hi = Math.max(...competitors.map((c) => c.kg));
+  const kgPerKwh = Math.round((apki.weightKg / (apki.capacityWh / 1000)) * 10) / 10;
   const rows = [
-    { label: "APKI 2200Li", value: apki.weightKg, note: "", colour: "var(--accent)" },
+    { label: "APKI 2200Li", value: apki.weightKg, note: `${kgPerKwh} kg for every kWh stored`, colour: "var(--accent)" },
     { label: "Petrol generator, same output class", value: generatorDryKg, extra: generatorWetKg - generatorDryKg, note: `${generatorDryKg} kg dry, ${generatorWetKg.toFixed(1)} kg with oil and a full tank`, colour: "#C0392B" },
-    { label: "Average comparable 2 kWh electric unit", value: competitorAvgKg, note: `Average of ${competitorKg.length} units; range ${lo} to ${hi} kg`, colour: "#01233F" },
+    { label: "Average electric unit, same capacity or more", value: competitorAvgKg, note: `Average of ${competitors.length} units; range ${lo} to ${hi} kg; ${competitorAvgKgPerKwh} kg for every kWh stored`, colour: "#01233F" },
   ];
   return (
     <Stage
@@ -305,15 +311,14 @@ function Weight() {
             <span className="text-[0.5em] font-semibold"> kg</span>
           </div>
           <p className="mt-3 text-base text-body lg:text-lg">
-            {lighterThanGen}% lighter than a petrol generator with a full tank, and {lighterThanAvg}% lighter than the average comparable electric unit.
+            {lighterThanGen}% lighter than a petrol generator with a full tank, and {lighterThanAvg}% lighter than the average electric unit with at least the same capacity and output.
           </p>
-          <p className="mt-2 text-xs muted">Some electric units are lighter still; others are over 28 kg.</p>
         </>
       }
     >
       <div
         role="img"
-        aria-label={`Weight comparison. APKI 2200Li ${apki.weightKg} kilograms. Petrol generator ${generatorDryKg} kilograms dry, ${generatorWetKg.toFixed(1)} with a full tank. Average comparable two kilowatt-hour electric unit ${competitorAvgKg} kilograms.`}
+        aria-label={`Weight comparison. APKI 2200Li ${apki.weightKg} kilograms. Petrol generator ${generatorDryKg} kilograms dry, ${generatorWetKg.toFixed(1)} with a full tank. Average electric unit with at least the same capacity and output ${competitorAvgKg} kilograms.`}
         className="grid gap-6"
       >
         {rows.map((r, i) => (
@@ -344,7 +349,7 @@ function Weight() {
       </div>
       <Sources
         items={sources.weight}
-        note={`Comparable electric units: average of the manufacturer-published weights of ${competitorKg.length} portable power stations of 2,000 to 2,074Wh (2024 to 2026), brands not shown. Generator: a 1,800W rated, 2,200W max inverter generator.`}
+        note={`Electric units: average of the manufacturer-published weights of ${competitors.length} portable power stations with at least 2,220Wh and 2,000W continuous output (2.6 to 4.1 kWh), brands not shown. Generator: a 1,800W rated, 2,200W max inverter generator.`}
       />
     </Stage>
   );
@@ -373,7 +378,7 @@ function Clean() {
           </div>
           <p className="mt-3 text-base text-body lg:text-lg">of CO2 at the point of use, with no fumes, no fuel and no engine.</p>
           <p className="mt-2 text-xs muted">
-            A petrol generator emits about {fmt(lo)} to {fmt(hi)} g of CO2 for every kWh it delivers. Recharging your APKI from the mains has its own emissions, which depend on the grid mix; solar charging has none.
+            A petrol generator emits about {fmt(lo)} to {fmt(hi)} g of CO2 for every kWh it delivers. Charge your APKI from solar panels and there are no emissions at all.
           </p>
         </>
       }

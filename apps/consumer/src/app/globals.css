@@ -188,7 +188,7 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   50% { opacity: 0.12; }
 }
 .pixel-lost {
-  animation: lost-pixel 2.2s ease-in-out infinite;
+  animation: lost-pixel 3.6s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .pixel-lost { animation: none; opacity: 0.25 !important; }
